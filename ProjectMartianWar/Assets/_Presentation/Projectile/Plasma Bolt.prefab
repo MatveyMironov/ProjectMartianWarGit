@@ -153,7 +153,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   forwardSpeed: 100
-  gravitationalAcceleration: -1
+  gravitationalAcceleration: 0
   deathTime: 10
   hitableLayers:
     serializedVersion: 2

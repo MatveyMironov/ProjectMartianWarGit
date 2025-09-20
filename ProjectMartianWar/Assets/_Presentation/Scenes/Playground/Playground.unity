@@ -685,7 +685,11 @@ MonoBehaviour:
   muzzle: {fileID: 1590414245}
   aimPositionProvider: {fileID: 1762682294}
   rateOfFire: 600
-  magazineCapacity: 10
+  magazineCapacity: 600
+  ringConfiguration:
+    shotsCount: 6
+    ringAngle: 1
+    angleOffset: 0
 --- !u!1 &1028513131
 GameObject:
   m_ObjectHideFlags: 0

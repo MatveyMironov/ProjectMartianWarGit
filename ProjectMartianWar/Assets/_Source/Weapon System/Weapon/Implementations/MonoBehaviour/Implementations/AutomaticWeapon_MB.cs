@@ -1,5 +1,7 @@
 ﻿using PositionProvider;
 using UnityEngine;
+using WeaponSystem.Shooter;
+using WeaponSystem.Shooter.Implementations;
 
 namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Implementations
 {
@@ -13,6 +15,7 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         [Tooltip("Shots per minute")]
         [SerializeField] private int rateOfFire;
         [SerializeField] private int magazineCapacity;
+        [SerializeField] private MultipleProjectileRingShooter.RingConfiguration ringConfiguration;
 
         private bool _isTriggerPulled;
         private bool _isDischarging;
@@ -24,6 +27,13 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         private float ShotDelay { get => 60.0f / rateOfFire; }
 
         public int LoadedAmmunition { get; private set; }
+
+        private IShooter _shooter;
+
+        private void Start()
+        {
+            _shooter = new MultipleProjectileRingShooter(projectile, ringConfiguration);
+        }
 
         private void Update()
         {
@@ -80,10 +90,11 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         {
             Vector3 muzzlePosition = muzzle.position;
             Vector3 muzzleDirection = (aimPositionProvider.Position - muzzlePosition).normalized;
-            Instantiate(projectile, muzzlePosition, Quaternion.LookRotation(muzzleDirection, Vector3.up));
+            Quaternion muzzleRotation = Quaternion.LookRotation(muzzleDirection, Vector3.up);
+            _shooter.Shoot(muzzlePosition, muzzleRotation);
 
             _isCharged = false;
-            //_isDischarging = false;
+            _isDischarging = false;
 
             if (LoadedAmmunition >= 1)
             {
