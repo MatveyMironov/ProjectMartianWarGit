@@ -68,8 +68,12 @@ namespace PlayerController
         public AimPositionProvider_MB AimPositionProvider { get => aimPositionProvider; }
         public float AimRotationSpeed { get => aimRotationSpeed; }
 
-        /*
         [Header("Aiming Animation")]
+        [SerializeField] private string animatorAimingName;
+
+        public int AnimatorAimingHash { get; private set; }
+
+        /*
         [SerializeField] private Rig aimRig;
         [SerializeField] private int animatorAimLayerIndex;
         [SerializeField] private float aimTransitionSpeed;
@@ -79,17 +83,26 @@ namespace PlayerController
         public float AimTransitiopnSpeed { get => aimTransitionSpeed; }
         */
 
+        [Header("Reloading")]
+        [SerializeField] private string animatorReloadingName;
+
+        public int AnimatorReloadingHash { get; private set; }
+
         [Header("Shooting")]
         [SerializeField] private WeaponController_MB shootingController;
 
         public WeaponController_MB WeaponController { get => shootingController; }
+
+        [Header("Shooting Animation")]
+        [SerializeField] private string animatorShootName;
+
+        public int AnimatorShootHash { get; private set; }
 
         [Header("Animation")]
         [SerializeField] private Animator animator;
         [SerializeField] private string animatorSpeedName;
         [SerializeField] private string animatorGroundedName;
         [SerializeField] private string animatorJumpName;
-        [SerializeField] private string animatorAimingName;
         [SerializeField] private string animatorVelocityXName;
         [SerializeField] private string animatorVelocityYName;
 
@@ -97,7 +110,6 @@ namespace PlayerController
         public int AnimatorSpeedHash { get; private set; }
         public int AnimatorGroundedHash { get; private set; }
         public int AnimatorJumpHash { get; private set; }
-        public int AnimatorAimingHash { get; private set; }
         public int AnimatorVelocityXHash { get; private set; }
         public int AnimatorVelocityYHash { get; private set; }
 
@@ -133,6 +145,8 @@ namespace PlayerController
             AnimatorAimingHash = Animator.StringToHash(animatorAimingName);
             AnimatorVelocityXHash = Animator.StringToHash(animatorVelocityXName);
             AnimatorVelocityYHash = Animator.StringToHash(animatorVelocityYName);
+            AnimatorShootHash = Animator.StringToHash(animatorShootName);
+            AnimatorReloadingHash = Animator.StringToHash(animatorReloadingName);
 
             // Reset timeouts
             _fallTimeoutDeltaTime = fallTimeout;

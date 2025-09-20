@@ -664,23 +664,6 @@ LightProbeGroup:
   - {x: 7.1518564, y: 2.7763042, z: -11.2319765}
   - {x: 8.993203, y: 2.3566551, z: -8.796325}
   m_Dering: 1
---- !u!1 &896961719 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8432449454525064481, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-  m_PrefabInstance: {fileID: 5357301534306180266}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &896961722
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 896961719}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e7b9f43d272c41f4b8daa646aba9a4bd, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1028513131
 GameObject:
   m_ObjectHideFlags: 0
@@ -1503,10 +1486,6 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 469103956}
-    - target: {fileID: 5347927420258988059, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: weapon
-      value: 
-      objectReference: {fileID: 896961722}
     - target: {fileID: 6142235201286656158, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.21553
@@ -1566,10 +1545,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8432449454525064481, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 896961722}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
 --- !u!4 &8338988565591873055 stripped
 Transform:

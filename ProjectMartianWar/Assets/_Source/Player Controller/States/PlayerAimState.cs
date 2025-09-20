@@ -82,11 +82,11 @@ namespace PlayerController
 
             if (Context.IsReloading)
             {
-                Context.WeaponController.StartReload();
+                Context.Animator.SetBool(Context.AnimatorReloadingHash, true);
             }
             else
             {
-                Context.WeaponController.FinishReload();
+                Context.Animator.SetBool(Context.AnimatorReloadingHash, false);
             }
         }
     }

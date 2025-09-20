@@ -611,6 +611,7 @@ GameObject:
   - component: {fileID: 8520864918717062481}
   - component: {fileID: 1217137780379372268}
   - component: {fileID: 2667347164235357881}
+  - component: {fileID: 5483780415689487763}
   m_Layer: 16
   m_Name: Player Armature Prefab
   m_TagString: Player
@@ -649,7 +650,7 @@ Animator:
   m_GameObject: {fileID: 2730526207237060126}
   m_Enabled: 1
   m_Avatar: {fileID: 9000000, guid: 36078ab0369161e49a29d349ae3e0739, type: 3}
-  m_Controller: {fileID: 9100000, guid: 40db3173a05ae3242b1c182a09b0a183, type: 2}
+  m_Controller: {fileID: 22100000, guid: 26c776a1e4fbc9542ae2544d542e6cf4, type: 2}
   m_CullingMode: 1
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -932,12 +933,15 @@ MonoBehaviour:
   aimController: {fileID: 4687159679937491988}
   aimPositionProvider: {fileID: 2667347164235357881}
   aimRotationSpeed: 10
+  animatorAimingName: IsAiming
+  aniamtorAimingLayerIndex: 1
+  animatorReloadingName: IsReloading
   shootingController: {fileID: 5347927420258988059}
+  animatorShootName: Shoot
   animator: {fileID: 6937997283437956948}
   animatorSpeedName: Speed
   animatorGroundedName: IsGrounded
   animatorJumpName: Jump
-  animatorAimingName: IsAiming
   animatorVelocityXName: VelocityX
   animatorVelocityYName: VelocityY
   characterController: {fileID: 1308092384305608301}
@@ -997,6 +1001,19 @@ MonoBehaviour:
   aimColliderLayerMask:
     serializedVersion: 2
     m_Bits: 1
+--- !u!114 &5483780415689487763
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2730526207237060126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 538a3c51ff0287f43aeb0b506b995eb3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponController: {fileID: 5347927420258988059}
 --- !u!1 &2829981732319472008
 GameObject:
   m_ObjectHideFlags: 0
@@ -2466,7 +2483,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   aimControllers:
-  - {fileID: 3518108503555772097}
   - {fileID: 8287209738090711737}
   - {fileID: 5499722522536849459}
   - {fileID: 3768773291218354341}
@@ -2477,7 +2493,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6465914342594868758}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1672bde79d5e93c46b95847dc3bd4397, type: 3}
   m_Name: 
@@ -3354,6 +3370,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5588536116221288193}
   - component: {fileID: 5347927420258988059}
+  - component: {fileID: 5414192144797261180}
   m_Layer: 16
   m_Name: Weapon Controller
   m_TagString: Untagged
@@ -3388,9 +3405,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e23536b8b627122468c6284e34142048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 3820149143869207049, guid: 2a3707a6b929a6a45938802ad17feb62, type: 3}
-  projectileSpawnPoint: {fileID: 8260486632434675150}
-  aimPositionProvider: {fileID: 2667347164235357881}
+  weapon: {fileID: 5414192144797261180}
+--- !u!114 &5414192144797261180
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8432449454525064481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e7b9f43d272c41f4b8daa646aba9a4bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &8605179819609060471
 GameObject:
   m_ObjectHideFlags: 0
