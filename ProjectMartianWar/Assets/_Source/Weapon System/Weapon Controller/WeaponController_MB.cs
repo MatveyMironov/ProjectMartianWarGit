@@ -1,5 +1,5 @@
 using UnityEngine;
-using WeaponSystem.Weapon.Implementations.MonoBeahaviour;
+using WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation;
 
 namespace WeaponSystem.Weapon.WeaponController
 {
@@ -14,5 +14,7 @@ namespace WeaponSystem.Weapon.WeaponController
         public void StartReload() => weapon.StartReload();
 
         public void FinishReload() => weapon.FinishReload();
+
+        public void Charge() => weapon.Charge();
     }
 }

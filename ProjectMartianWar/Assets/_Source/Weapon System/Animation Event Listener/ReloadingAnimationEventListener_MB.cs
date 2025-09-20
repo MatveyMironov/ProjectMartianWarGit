@@ -17,9 +17,9 @@ namespace ReloadingAnimation
             weaponController.FinishReload();
         }
 
-        private void OnRecharge(AnimationEvent animationEvent)
+        private void OnCharge(AnimationEvent animationEvent)
         {
-
+            weaponController.Charge();
         }
     }
 }

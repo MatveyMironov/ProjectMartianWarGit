@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace WeaponSystem.Weapon.Implementations.MonoBeahaviour
+namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation
 {
     public abstract class AWeapon_MB : MonoBehaviour, IWeapon
     {
@@ -8,5 +8,6 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviour
         public abstract void PullTheTrigger();
         public abstract void ReleaseTheTrigger();
         public abstract void StartReload();
+        public abstract void Charge();
     }
 }

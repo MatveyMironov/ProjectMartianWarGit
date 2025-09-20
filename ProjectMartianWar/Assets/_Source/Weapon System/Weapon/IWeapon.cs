@@ -6,5 +6,6 @@
         public void ReleaseTheTrigger();
         public void StartReload();
         public void FinishReload();
+        public void Charge();
     }
 }

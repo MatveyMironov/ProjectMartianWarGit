@@ -102582,7 +102582,7 @@ AnimationClip:
     intParameter: 0
     messageOptions: 0
   - time: 2.1333334
-    functionName: OnRecharge
+    functionName: OnCharge
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

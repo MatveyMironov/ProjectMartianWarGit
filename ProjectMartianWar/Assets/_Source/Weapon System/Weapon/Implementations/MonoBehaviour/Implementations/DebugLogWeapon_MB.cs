@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace WeaponSystem.Weapon.Implementations.MonoBeahaviour.Implementations
+namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Implementations
 {
     public class DebugLogWeapon_MB : AWeapon_MB
     {
@@ -41,6 +41,11 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviour.Implementations
             _isReloading = false;
 
             Debug.Log("Finish Reload");
+        }
+
+        public override void Charge()
+        {
+            Debug.Log("Charge");
         }
     }
 }
