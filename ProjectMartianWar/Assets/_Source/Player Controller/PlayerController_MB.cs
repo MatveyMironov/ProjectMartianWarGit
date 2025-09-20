@@ -1,0 +1,212 @@
+using AimController;
+using AimPositionProvider;
+using HierarchicalStateMachine;
+using Player.Shooting;
+using UnityEngine;
+
+namespace PlayerController
+{
+    public class PlayerController_MB : MonoBehaviour
+    {
+        [Header("Movement")]
+        [SerializeField] private Transform mainCamera;
+        [SerializeField] private float walkingSpeed;
+        [SerializeField] private float sprintingSpeed;
+        [SerializeField] private float speedChangeRate;
+        [Tooltip("How fast the character turns to face movement direction")]
+        [Range(0.0f, 0.3f)]
+        [SerializeField] private float rotationSmoothTime;
+
+        public Transform MainCamera { get => mainCamera; }
+        public float WalkingSpeed { get => walkingSpeed; }
+        public float SprintingSpeed { get => sprintingSpeed; }
+        public float SpeedChangeRate { get => speedChangeRate; }
+        public float RotationSmoothTime { get => rotationSmoothTime; }
+
+        [Header("Jump")]
+        [Tooltip("The height the player can jump")]
+        [SerializeField] private float jumpHeight = 1.2f;
+        [Tooltip("Time required to pass before being able to jump again. Set to 0f to instantly jump again")]
+        [SerializeField] private float jumpTimeout = 0.5f;
+
+        public float JumpHeight { get => jumpHeight; }
+        public float JumpTimeout { get => jumpTimeout; }
+
+        [Header("Grounded")]
+        [Tooltip("What layers the character uses as ground")]
+        [SerializeField] private LayerMask groundLayers;
+        [Tooltip("Useful for rough ground")]
+        [SerializeField] private float groundedOffset = -0.14f;
+        [Tooltip("The radius of the grounded check. Should match the radius of the CharacterController")]
+        [SerializeField] private float groundedRadius = 0.28f;
+        [Tooltip("Small downward velocity to generate collisions and move on enclined surfaces")]
+        [SerializeField] private float groundedVerticalVelocity = -0.2f;
+
+        public LayerMask GroundLayers { get => groundLayers; }
+        public float GroundOffset { get => groundedOffset; }
+        public float GroundedRadius { get => groundedRadius; }
+        public float GroundedVerticalVelocity { get => groundedVerticalVelocity; }
+
+        [Header("Free Fall")]
+        [Tooltip("Time required to pass before entering the fall state. Useful for walking down stairs")]
+        [SerializeField] private float fallTimeout = 0.15f;
+        [SerializeField] private float freeFallAcceleration = -15.0f;
+        [SerializeField] private float freeFallTerminalVelocity = 53.0f;
+
+        public float FallTimeout { get => fallTimeout; }
+        public float FreeFallAcceleration { get => freeFallAcceleration; }
+        public float FreeFallTerminalVelocity { get => freeFallTerminalVelocity; }
+
+        private float _fallTimeoutDeltaTime;
+
+        [Header("Aiming")]
+        [SerializeField] private AAimController_MB aimController;
+        [SerializeField] private AimPositionProvider_MB aimPositionProvider;
+        [SerializeField] private float aimRotationSpeed;
+
+        public AAimController_MB AimController { get => aimController; }
+        public AimPositionProvider_MB AimPositionProvider { get => aimPositionProvider; }
+        public float AimRotationSpeed { get => aimRotationSpeed; }
+
+        /*
+        [Header("Aiming Animation")]
+        [SerializeField] private Rig aimRig;
+        [SerializeField] private int animatorAimLayerIndex;
+        [SerializeField] private float aimTransitionSpeed;
+
+        public Rig AimRig { get => aimRig; }
+        public int AnimationAymLayerIndex { get => animatorAimLayerIndex; }
+        public float AimTransitiopnSpeed { get => aimTransitionSpeed; }
+        */
+
+        [Header("Shooting")]
+        [SerializeField] private WeaponController_MB shootingController;
+
+        public WeaponController_MB ShootingController { get => shootingController; }
+
+        [Header("Animation")]
+        [SerializeField] private Animator animator;
+        [SerializeField] private string animatorSpeedName;
+        [SerializeField] private string animatorGroundedName;
+        [SerializeField] private string animatorJumpName;
+        [SerializeField] private string animatorAimingName;
+        [SerializeField] private string animatorVelocityXName;
+        [SerializeField] private string animatorVelocityYName;
+
+        public Animator Animator { get => animator; }
+        public int AnimatorSpeedHash { get; private set; }
+        public int AnimatorGroundedHash { get; private set; }
+        public int AnimatorJumpHash { get; private set; }
+        public int AnimatorAimingHash { get; private set; }
+        public int AnimatorVelocityXHash { get; private set; }
+        public int AnimatorVelocityYHash { get; private set; }
+
+        [Header("References")]
+        [SerializeField] private CharacterController characterController;
+
+        public Vector3 CharacterControllerVelocity { get => characterController.velocity; }
+        public Transform Transform { get => transform; }
+
+        // Fields controlling states
+        public Vector2 MovementRelativeDirection { get; private set; }
+        public bool IsSprinting { get; private set; }
+        public bool IsAiming { get; private set; }
+
+        public bool IsShooting { get; set; }
+        public bool IsJumping { get; set; }
+
+        // Fields changed by states
+        public float TargetSpeed { get; set; }
+        public float TargetRotation { get; set; }
+        public float VerticalVelocity { get; set; }
+        public Vector3 HorizontalVelocity { get; set; }
+        public Vector3 AppliedVelocity { get { return new(HorizontalVelocity.x, VerticalVelocity, HorizontalVelocity.z); } }
+
+        // State Machine
+        private StateMachine _stateMachine;
+
+        private void Start()
+        {
+            AnimatorSpeedHash = Animator.StringToHash(animatorSpeedName);
+            AnimatorGroundedHash = Animator.StringToHash(animatorGroundedName);
+            AnimatorJumpHash = Animator.StringToHash(animatorJumpName);
+            AnimatorAimingHash = Animator.StringToHash(animatorAimingName);
+            AnimatorVelocityXHash = Animator.StringToHash(animatorVelocityXName);
+            AnimatorVelocityYHash = Animator.StringToHash(animatorVelocityYName);
+
+            // Reset timeouts
+            _fallTimeoutDeltaTime = fallTimeout;
+
+            PlayerIdleState idleState = new(this);
+            PlayerWalkState walkState = new(this);
+            PlayerSprintState sprintState = new(this);
+            PlayerJumpState jumpState = new(this);
+            PlayerFreeMovementState freeMovementState = new(this, idleState, walkState, sprintState, jumpState);
+            PlayerAimState aimState = new(this, idleState, walkState);
+            PlayerGroundedState groundedState = new(this, freeMovementState, aimState);
+            PlayerFallState fallState = new(this);
+
+            _stateMachine = new();
+            _stateMachine.AddTransition(groundedState, fallState, () => !CheckIfGrounded());
+            _stateMachine.AddTransition(fallState, groundedState, () => CheckIfGrounded());
+            _stateMachine.SetState(groundedState);
+        }
+
+        private void Update()
+        {
+            _stateMachine.Tick();
+
+            characterController.Move(AppliedVelocity * Time.deltaTime);
+        }
+
+        public void Move(Vector2 direction)
+        {
+            MovementRelativeDirection = direction.normalized;
+        }
+
+        public void Sprint(bool isSprinting)
+        {
+            IsSprinting = isSprinting;
+        }
+
+        public void Jump(bool isJumping)
+        {
+            IsJumping = isJumping;
+        }
+
+        public void Aim(bool isAiming)
+        {
+            IsAiming = isAiming;
+        }
+
+        public void Shoot(bool isShooting)
+        {
+            IsShooting = isShooting;
+        }
+
+        private bool CheckIfGrounded()
+        {
+            if (VerticalVelocity <= 0.0f)
+            {
+                Vector3 spherePosition = new(transform.position.x, transform.position.y - groundedOffset, transform.position.z);
+                if (Physics.CheckSphere(spherePosition, groundedRadius, groundLayers, QueryTriggerInteraction.Ignore))
+                {
+                    _fallTimeoutDeltaTime = fallTimeout;
+
+                    return true;
+                }
+
+                if (_fallTimeoutDeltaTime > 0.0f)
+                {
+                    _fallTimeoutDeltaTime -= Time.deltaTime;
+
+                    return true;
+                }
+            }
+
+            _fallTimeoutDeltaTime = 0.0f;
+
+            return false;
+        }
+    }
+}
