@@ -1,0 +1,46 @@
+using UnityEngine;
+
+namespace WeaponSystem.Weapon.Implementations.MonoBeahaviour.Implementations
+{
+    public class DebugLogWeapon_MB : AWeapon_MB
+    {
+        private bool _isTriggerPulled;
+        private bool _isReloading;
+
+        public override void PullTheTrigger()
+        {
+            if (_isTriggerPulled)
+                return;
+            _isTriggerPulled = true;
+
+            Debug.Log("Pull The Trigger");
+        }
+
+        public override void ReleaseTheTrigger()
+        {
+            if (!_isTriggerPulled)
+                return;
+            _isTriggerPulled = false;
+
+            Debug.Log("Release The Trigger");
+        }
+
+        public override void StartReload()
+        {
+            if (_isReloading)
+                return;
+            _isReloading = true;
+
+            Debug.Log("Start Reload");
+        }
+
+        public override void FinishReload()
+        {
+            if (!_isReloading)
+                return;
+            _isReloading = false;
+
+            Debug.Log("Finish Reload");
+        }
+    }
+}

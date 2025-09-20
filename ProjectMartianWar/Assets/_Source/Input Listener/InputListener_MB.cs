@@ -40,6 +40,11 @@ namespace InputListener
             playerController.Shoot(value.isPressed);
         }
 
+        public void OnReload(InputValue value)
+        {
+            playerController.Reload(value.isPressed);
+        }
+
         private void OnApplicationFocus(bool hasFocus)
         {
             Cursor.lockState = hasFocus ? CursorLockMode.Locked : CursorLockMode.None; ;

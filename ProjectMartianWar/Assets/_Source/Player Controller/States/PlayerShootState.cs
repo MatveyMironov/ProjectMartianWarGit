@@ -8,7 +8,7 @@
 
         public override void Enter()
         {
-            Context.ShootingController.WeaponAction1();
+            Context.WeaponController.PullTheTrigger();
         }
 
         public override void Exit()

@@ -1,8 +1,8 @@
 using AimController;
 using AimPositionProvider;
 using HierarchicalStateMachine;
-using Player.Shooting;
 using UnityEngine;
+using WeaponSystem.Weapon.WeaponController;
 
 namespace PlayerController
 {
@@ -82,7 +82,7 @@ namespace PlayerController
         [Header("Shooting")]
         [SerializeField] private WeaponController_MB shootingController;
 
-        public WeaponController_MB ShootingController { get => shootingController; }
+        public WeaponController_MB WeaponController { get => shootingController; }
 
         [Header("Animation")]
         [SerializeField] private Animator animator;
@@ -111,8 +111,8 @@ namespace PlayerController
         public Vector2 MovementRelativeDirection { get; private set; }
         public bool IsSprinting { get; private set; }
         public bool IsAiming { get; private set; }
-
-        public bool IsShooting { get; set; }
+        public bool IsReloading { get; private set; }
+        public bool IsShooting { get; private set; }
         public bool IsJumping { get; set; }
 
         // Fields changed by states
@@ -182,6 +182,11 @@ namespace PlayerController
         public void Shoot(bool isShooting)
         {
             IsShooting = isShooting;
+        }
+
+        public void Reload(bool isReloading)
+        {
+            IsReloading = isReloading;
         }
 
         private bool CheckIfGrounded()

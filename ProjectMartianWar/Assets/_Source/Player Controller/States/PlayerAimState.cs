@@ -32,6 +32,7 @@ namespace PlayerController
             HandleAnimation();
             RotateToAim();
             HandleShooting();
+            HandleReloading();
         }
 
         public override void Exit()
@@ -61,13 +62,31 @@ namespace PlayerController
 
         private void HandleShooting()
         {
+            if (Context.IsReloading)
+                return;
+
             if (Context.IsShooting)
             {
-                Context.ShootingController.WeaponAction1();
+                Context.WeaponController.PullTheTrigger();
             }
             else
             {
-                Context.ShootingController.WeaponAction2();
+                Context.WeaponController.ReleaseTheTrigger();
+            }
+        }
+
+        private void HandleReloading()
+        {
+            if (Context.IsShooting)
+                return;
+
+            if (Context.IsReloading)
+            {
+                Context.WeaponController.StartReload();
+            }
+            else
+            {
+                Context.WeaponController.FinishReload();
             }
         }
     }
