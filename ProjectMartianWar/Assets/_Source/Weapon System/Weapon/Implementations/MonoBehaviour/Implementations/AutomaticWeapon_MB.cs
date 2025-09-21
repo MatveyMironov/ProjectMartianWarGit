@@ -2,12 +2,12 @@
 using UnityEngine;
 using WeaponSystem.Shooter;
 using WeaponSystem.Shooter.Implementations;
+using WeaponSystem.Shooter.ShooterFactory;
 
 namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Implementations
 {
     public class AutomaticWeapon_MB : AWeapon_MB
     {
-        [SerializeField] private GameObject projectile;
         [SerializeField] private Transform muzzle;
         [SerializeField] private APositionProvider_MB aimPositionProvider;
 
@@ -15,7 +15,7 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         [Tooltip("Shots per minute")]
         [SerializeField] private int rateOfFire;
         [SerializeField] private int magazineCapacity;
-        [SerializeField] private MultipleProjectileRingShooter.RingConfiguration ringConfiguration;
+        [SerializeField] private AShooterFactory_SO shooter;
 
         private bool _isTriggerPulled;
         private bool _isDischarging;
@@ -32,7 +32,7 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
 
         private void Start()
         {
-            _shooter = new MultipleProjectileRingShooter(projectile, ringConfiguration);
+            _shooter = shooter.CreateShooter();
         }
 
         private void Update()
