@@ -5,7 +5,7 @@ namespace WeaponSystem.Receiver.Implementations
 {
     internal class SemiAutomaticReceiver : AAutomaticReceiver
     {
-        public SemiAutomaticReceiver(int rateOfFire, IShooter shooter, IFeeder feeder) : base(rateOfFire, shooter, feeder)
+        public SemiAutomaticReceiver(IShooter shooter, IFeeder feeder, int rateOfFire) : base(shooter, feeder, rateOfFire)
         {
         }
 

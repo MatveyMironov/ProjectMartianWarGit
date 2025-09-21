@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c9ab4f97b271e194fb2e9dcbeb4650f2, type: 3}
   m_Name: Test Fully Reloaded Feeder SO
   m_EditorClassIdentifier: 
-  capacity: 600
+  capacity: 30

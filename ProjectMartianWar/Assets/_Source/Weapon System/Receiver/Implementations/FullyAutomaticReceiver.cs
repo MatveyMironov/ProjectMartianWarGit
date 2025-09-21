@@ -5,7 +5,7 @@ namespace WeaponSystem.Receiver.Implementations
 {
     internal class FullyAutomaticReceiver : AAutomaticReceiver
     {
-        public FullyAutomaticReceiver(int rateOfFire, IShooter shooter, IFeeder feeder) : base(rateOfFire, shooter, feeder)
+        public FullyAutomaticReceiver(IShooter shooter, IFeeder feeder, int rateOfFire) : base(shooter, feeder, rateOfFire)
         {
         }
 

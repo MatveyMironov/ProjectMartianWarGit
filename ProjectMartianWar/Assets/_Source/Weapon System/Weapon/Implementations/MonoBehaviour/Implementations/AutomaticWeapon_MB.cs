@@ -3,7 +3,7 @@ using UnityEngine;
 using WeaponSystem.Feeder;
 using WeaponSystem.Feeder.FeederFactory;
 using WeaponSystem.Receiver;
-using WeaponSystem.Receiver.Implementations;
+using WeaponSystem.Receiver.ReceiverFactory;
 using WeaponSystem.Shooter;
 using WeaponSystem.Shooter.ShooterFactory;
 
@@ -15,10 +15,9 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         [SerializeField] private APositionProvider_MB aimPositionProvider;
 
         [Header("Mechanics")]
-        [Tooltip("Shots per minute")]
-        [SerializeField] private int rateOfFire;
         [SerializeField] private AShooterFactory_SO shooter;
         [SerializeField] private AFeederFactory_SO feeder;
+        [SerializeField] private AReceiverFactory_SO receiver;
 
         private IShooter _shooter;
         private IFeeder _feeder;
@@ -28,7 +27,7 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         {
             _shooter = shooter.CreateShooter();
             _feeder = feeder.CreateFeeder();
-            _receiver = new FullyAutomaticReceiver(rateOfFire, _shooter, _feeder);
+            _receiver = receiver.CreateReceiver(_shooter, _feeder);
         }
 
         private void Update()

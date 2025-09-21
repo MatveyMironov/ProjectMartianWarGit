@@ -3321,7 +3321,7 @@ Transform:
   m_GameObject: {fileID: 8398873283486678050}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.2073, z: -0.042}
+  m_LocalPosition: {x: -0, y: -0.2, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3419,9 +3419,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   muzzle: {fileID: 8260486632434675150}
   aimPositionProvider: {fileID: 2667347164235357881}
-  rateOfFire: 600
   shooter: {fileID: 11400000, guid: df563594ca1c1d049a6536a5710c6019, type: 2}
   feeder: {fileID: 11400000, guid: a20d5c563848f414e869a28509d74b90, type: 2}
+  receiver: {fileID: 11400000, guid: 9972ed7b95e933a49bb505148c758140, type: 2}
 --- !u!1 &8605179819609060471
 GameObject:
   m_ObjectHideFlags: 0

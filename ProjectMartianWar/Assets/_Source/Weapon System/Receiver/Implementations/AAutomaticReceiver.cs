@@ -7,15 +7,15 @@ namespace WeaponSystem.Receiver.Implementations
 {
     internal abstract class AAutomaticReceiver : IReceiver
     {
-        private readonly int _rateOfFire;
         private readonly IShooter _shooter;
         private readonly IFeeder _feeder;
+        private readonly int _rateOfFire;
 
-        public AAutomaticReceiver(int rateOfFire, IShooter shooter, IFeeder feeder)
+        public AAutomaticReceiver(IShooter shooter, IFeeder feeder, int rateOfFire)
         {
-            _rateOfFire = rateOfFire;
             _shooter = shooter ?? throw new ArgumentNullException(nameof(shooter));
             _feeder = feeder ?? throw new ArgumentNullException(nameof(feeder));
+            _rateOfFire = rateOfFire;
         }
 
         private bool _isTriggerPulled;
