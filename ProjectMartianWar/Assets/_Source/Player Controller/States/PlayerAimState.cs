@@ -67,6 +67,7 @@ namespace PlayerController
 
             if (Context.IsShooting)
             {
+                Context.Animator.SetBool(Context.AnimatorReloadingHash, false);
                 Context.WeaponController.PullTheTrigger();
             }
             else
@@ -83,10 +84,6 @@ namespace PlayerController
             if (Context.IsReloading)
             {
                 Context.Animator.SetBool(Context.AnimatorReloadingHash, true);
-            }
-            else
-            {
-                Context.Animator.SetBool(Context.AnimatorReloadingHash, false);
             }
         }
     }
