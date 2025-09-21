@@ -31,7 +31,8 @@ public class PlayerGroundedState : APlayerState
     {
         CalculateTargetRotation();
         _stateMachine.Tick();
-        Move();
+        HandleMovement();
+        HandleAimRig();
     }
 
     public override void Exit()
@@ -50,7 +51,7 @@ public class PlayerGroundedState : APlayerState
         }
     }
 
-    private void Move()
+    private void HandleMovement()
     {
         // Change speed gradually to achieve target speed
         float currentSpeed = new Vector3(Context.CharacterControllerVelocity.x, 0.0f, Context.CharacterControllerVelocity.z).magnitude;
@@ -63,5 +64,10 @@ public class PlayerGroundedState : APlayerState
 
         // Set movement animations
         Context.Animator.SetFloat(Context.AnimatorSpeedHash, _speed);
+    }
+
+    private void HandleAimRig()
+    {
+        Context.AimRig.weight = Mathf.MoveTowards(Context.AimRig.weight, Context.AimRigTargetWeight, Context.AimTransitionSpeed * Time.deltaTime);
     }
 }

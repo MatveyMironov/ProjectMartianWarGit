@@ -1,5 +1,5 @@
 using UnityEngine;
-using WeaponSystem.WeaponMechanism.WeaponController;
+using WeaponSystem.WeaponController;
 
 namespace WeaponSystem.Feeder.UI
 {
@@ -8,9 +8,9 @@ namespace WeaponSystem.Feeder.UI
         [SerializeField] private FeederUI_MB feederUI;
         [SerializeField] private WeaponController_MB weaponController;
 
-        private void Start()
+        private void Awake()
         {
-            feederUI.DisplayFeeder(weaponController);
+            weaponController.OnWeaponEquiped += feederUI.DisplayFeeder;
         }
     }
 }

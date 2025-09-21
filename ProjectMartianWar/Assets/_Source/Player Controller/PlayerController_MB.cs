@@ -2,7 +2,8 @@ using AimController;
 using AimPositionProvider;
 using HierarchicalStateMachine;
 using UnityEngine;
-using WeaponSystem.WeaponMechanism.WeaponController;
+using UnityEngine.Animations.Rigging;
+using WeaponSystem.WeaponController;
 
 namespace PlayerController
 {
@@ -73,15 +74,12 @@ namespace PlayerController
 
         public int AnimatorAimingHash { get; private set; }
 
-        /*
+        [Header("Aiming Rig")]
         [SerializeField] private Rig aimRig;
-        [SerializeField] private int animatorAimLayerIndex;
         [SerializeField] private float aimTransitionSpeed;
 
         public Rig AimRig { get => aimRig; }
-        public int AnimationAymLayerIndex { get => animatorAimLayerIndex; }
-        public float AimTransitiopnSpeed { get => aimTransitionSpeed; }
-        */
+        public float AimTransitionSpeed { get => aimTransitionSpeed; }
 
         [Header("Reloading")]
         [SerializeField] private string animatorReloadingName;
@@ -126,6 +124,7 @@ namespace PlayerController
         public bool IsReloading { get; private set; }
         public bool IsShooting { get; private set; }
         public bool IsJumping { get; set; }
+        public bool IsReloadingFinished { get; set; }
 
         // Fields changed by states
         public float TargetSpeed { get; set; }
@@ -133,6 +132,7 @@ namespace PlayerController
         public float VerticalVelocity { get; set; }
         public Vector3 HorizontalVelocity { get; set; }
         public Vector3 AppliedVelocity { get { return new(HorizontalVelocity.x, VerticalVelocity, HorizontalVelocity.z); } }
+        public float AimRigTargetWeight { get; set; }
 
         // State Machine
         private StateMachine _stateMachine;
@@ -155,8 +155,10 @@ namespace PlayerController
             PlayerWalkState walkState = new(this);
             PlayerSprintState sprintState = new(this);
             PlayerJumpState jumpState = new(this);
+            PlayerShootingState shootingState = new(this);
+            PlayerReloadingState reloadingState = new(this);
             PlayerFreeMovementState freeMovementState = new(this, idleState, walkState, sprintState, jumpState);
-            PlayerAimState aimState = new(this, idleState, walkState);
+            PlayerAimState aimState = new(this, idleState, walkState, reloadingState, shootingState);
             PlayerGroundedState groundedState = new(this, freeMovementState, aimState);
             PlayerFallState fallState = new(this);
 
@@ -226,6 +228,11 @@ namespace PlayerController
             _fallTimeoutDeltaTime = 0.0f;
 
             return false;
+        }
+
+        private void OnReloadingFinished(AnimationEvent animationEvent)
+        {
+            IsReloadingFinished = true;
         }
     }
 }

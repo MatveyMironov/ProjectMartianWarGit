@@ -1,5 +1,5 @@
 using UnityEngine;
-using WeaponSystem.WeaponMechanism.WeaponController;
+using WeaponSystem.WeaponController;
 
 namespace ReloadingAnimation
 {

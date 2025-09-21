@@ -1,50 +1,36 @@
-using PositionProvider;
 using System;
 using UnityEngine;
-using WeaponSystem.Feeder;
-using WeaponSystem.Receiver;
-using WeaponSystem.Shooter;
-using WeaponSystem.WeaponMechanism.WeaponMechanismFactory;
+using WeaponSystem.WeaponMechanism;
 
-namespace WeaponSystem.WeaponMechanism.WeaponController
+namespace WeaponSystem.WeaponController
 {
-    public class WeaponController_MB : MonoBehaviour, IFeederExposedData
+    public class WeaponController_MB : MonoBehaviour
     {
-        [Header("Mechanism")]
-        [SerializeField] private AWeaponMechanismFactory_SO weaponMechanismFactory;
-
-        [Header("References")]
-        [SerializeField] private Transform muzzle;
-        [SerializeField] private APositionProvider_MB aimPositionProvider;
-
         private IWeaponMechanism _weaponMechanism;
 
-        public int LoadedAmmunitionCount => _weaponMechanism.LoadedAmmunitionCount;
+        public bool ControlsWeapon { get => _weaponMechanism != null; }
 
-        public event Action<int> OnLoadedAmmunitionCountChanged
-        {
-            add => _weaponMechanism.OnLoadedAmmunitionCountChanged += value;
-            remove => _weaponMechanism.OnLoadedAmmunitionCountChanged -= value;
-        }
-
-        private void Awake()
-        {
-            _weaponMechanism = weaponMechanismFactory.CreateWeaponMechanism(muzzle, aimPositionProvider);
-        }
+        public event Action<IWeaponMechanism> OnWeaponEquiped;
 
         private void Update()
         {
-            _weaponMechanism.FunctioningTick();
+            _weaponMechanism?.FunctioningTick();
         }
 
-        public void PullTheTrigger() => _weaponMechanism.PullTheTrigger();
+        public void ControlWeapon(IWeaponMechanism weaponMechanism)
+        {
+            _weaponMechanism = weaponMechanism;
+            OnWeaponEquiped?.Invoke(weaponMechanism);
+        }
 
-        public void ReleaseTheTrigger() => _weaponMechanism.ReleaseTheTrigger();
+        public void PullTheTrigger() => _weaponMechanism?.PullTheTrigger();
 
-        public void StartReload() => _weaponMechanism.StartReload();
+        public void ReleaseTheTrigger() => _weaponMechanism?.ReleaseTheTrigger();
 
-        public void FinishReload() => _weaponMechanism.FinishReload();
+        public void StartReload() => _weaponMechanism?.StartReload();
 
-        public void Charge() => _weaponMechanism.Charge();
+        public void FinishReload() => _weaponMechanism?.FinishReload();
+
+        public void Charge() => _weaponMechanism?.Charge();
     }
 }
