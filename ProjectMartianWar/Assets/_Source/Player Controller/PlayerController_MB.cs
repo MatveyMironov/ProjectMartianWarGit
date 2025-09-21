@@ -2,7 +2,7 @@ using AimController;
 using AimPositionProvider;
 using HierarchicalStateMachine;
 using UnityEngine;
-using WeaponSystem.Weapon.WeaponController;
+using WeaponSystem.WeaponMechanism.WeaponController;
 
 namespace PlayerController
 {

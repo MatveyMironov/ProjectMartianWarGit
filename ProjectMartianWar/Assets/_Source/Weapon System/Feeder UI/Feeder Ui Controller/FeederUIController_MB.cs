@@ -1,5 +1,5 @@
 using UnityEngine;
-using WeaponSystem.Weapon.WeaponController;
+using WeaponSystem.WeaponMechanism.WeaponController;
 
 namespace WeaponSystem.Feeder.UI
 {

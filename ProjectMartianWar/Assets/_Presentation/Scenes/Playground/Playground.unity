@@ -1912,10 +1912,6 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 469103956}
-    - target: {fileID: 5347927420258988059, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: feederUIController
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 6142235201286656158, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.21553

@@ -3369,7 +3369,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5588536116221288193}
   - component: {fileID: 5347927420258988059}
-  - component: {fileID: 1486344898374540453}
   m_Layer: 16
   m_Name: Weapon Controller
   m_TagString: Untagged
@@ -3404,24 +3403,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e23536b8b627122468c6284e34142048, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weapon: {fileID: 1486344898374540453}
---- !u!114 &1486344898374540453
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8432449454525064481}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a7cc0da9bfb7f4b469f7439c7e1ebfc2, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
+  weaponMechanismFactory: {fileID: 11400000, guid: 0e45324c6019eab45a3b3aa15576846e, type: 2}
   muzzle: {fileID: 8260486632434675150}
   aimPositionProvider: {fileID: 2667347164235357881}
-  shooter: {fileID: 11400000, guid: df563594ca1c1d049a6536a5710c6019, type: 2}
-  feeder: {fileID: 11400000, guid: a20d5c563848f414e869a28509d74b90, type: 2}
-  receiver: {fileID: 11400000, guid: 9972ed7b95e933a49bb505148c758140, type: 2}
 --- !u!1 &8605179819609060471
 GameObject:
   m_ObjectHideFlags: 0
