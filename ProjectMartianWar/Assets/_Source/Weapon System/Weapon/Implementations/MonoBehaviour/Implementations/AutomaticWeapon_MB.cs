@@ -1,9 +1,8 @@
 ﻿using PositionProvider;
 using UnityEngine;
 using WeaponSystem.Feeder;
-using WeaponSystem.Feeder.Implementations;
+using WeaponSystem.Feeder.FeederFactory;
 using WeaponSystem.Shooter;
-using WeaponSystem.Shooter.Implementations;
 using WeaponSystem.Shooter.ShooterFactory;
 
 namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Implementations
@@ -16,8 +15,8 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         [Header("Mechanics")]
         [Tooltip("Shots per minute")]
         [SerializeField] private int rateOfFire;
-        [SerializeField] private int magazineCapacity;
         [SerializeField] private AShooterFactory_SO shooter;
+        [SerializeField] private AFeederFactory_SO feeder;
 
         private bool _isTriggerPulled;
         private bool _isDischarging;
@@ -34,7 +33,7 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         private void Start()
         {
             _shooter = shooter.CreateShooter();
-            _feeder = new FullyReloadedFeeder(magazineCapacity);
+            _feeder = feeder.CreateFeeder();
         }
 
         private void Update()

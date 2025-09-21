@@ -3420,8 +3420,8 @@ MonoBehaviour:
   muzzle: {fileID: 8260486632434675150}
   aimPositionProvider: {fileID: 2667347164235357881}
   rateOfFire: 600
-  magazineCapacity: 600
   shooter: {fileID: 11400000, guid: df563594ca1c1d049a6536a5710c6019, type: 2}
+  feeder: {fileID: 11400000, guid: a20d5c563848f414e869a28509d74b90, type: 2}
 --- !u!1 &8605179819609060471
 GameObject:
   m_ObjectHideFlags: 0
