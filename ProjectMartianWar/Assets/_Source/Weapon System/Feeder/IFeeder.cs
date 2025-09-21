@@ -2,11 +2,8 @@
 
 namespace WeaponSystem.Feeder
 {
-    public interface IFeeder
+    public interface IFeeder : IFeederExposedData
     {
-        public int StoredAmmunition { get; }
-        public event Action<int> OnStoredAmmunitionChanged;
-
         public void StartReload();
         public void FinishReload();
         public void Empty();

@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Implementations
@@ -6,6 +7,9 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
     {
         private bool _isTriggerPulled;
         private bool _isReloading;
+
+        public override int LoadedAmmunitionCount { get; }
+        public override event Action<int> OnLoadedAmmunitionCountChanged;
 
         public override void PullTheTrigger()
         {

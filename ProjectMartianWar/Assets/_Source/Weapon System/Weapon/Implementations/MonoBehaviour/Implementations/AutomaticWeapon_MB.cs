@@ -1,4 +1,5 @@
 ﻿using PositionProvider;
+using System;
 using UnityEngine;
 using WeaponSystem.Feeder;
 using WeaponSystem.Feeder.FeederFactory;
@@ -23,11 +24,21 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         private IFeeder _feeder;
         private IReceiver _receiver;
 
+        public override int LoadedAmmunitionCount { get => (_feeder != null) ? _feeder.LoadedAmmunitionCount : 0; }
+        public override event Action<int> OnLoadedAmmunitionCountChanged;
+        /*
+        {
+            add => _feeder.OnLoadedAmmunitionCountChanged += value;
+            remove => _feeder.OnLoadedAmmunitionCountChanged -= value;
+        }*/
+
         private void Start()
         {
             _shooter = shooter.CreateShooter();
             _feeder = feeder.CreateFeeder();
             _receiver = receiver.CreateReceiver(_shooter, _feeder);
+
+            _feeder.OnLoadedAmmunitionCountChanged += OnLoadedAmmunitionCountChanged;
         }
 
         private void Update()
@@ -56,6 +67,11 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
         public override void FinishReload()
         {
             _feeder.FinishReload();
+        }
+
+        public void Empty()
+        {
+            _feeder.Empty();
         }
 
         public override void Charge()

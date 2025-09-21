@@ -11,8 +11,8 @@ namespace WeaponSystem.Feeder.Implementations
             _capacity = capacity;
         }
 
-        public int StoredAmmunition { get; private set; }
-        public event Action<int> OnStoredAmmunitionChanged;
+        public int LoadedAmmunitionCount { get; private set; }
+        public event Action<int> OnLoadedAmmunitionCountChanged;
 
         public void StartReload()
         {
@@ -22,23 +22,23 @@ namespace WeaponSystem.Feeder.Implementations
         public void FinishReload()
         {
             int addedAmmunition = _capacity;
-            StoredAmmunition = addedAmmunition;
-            OnStoredAmmunitionChanged?.Invoke(addedAmmunition);
+            LoadedAmmunitionCount = addedAmmunition;
+            OnLoadedAmmunitionCountChanged?.Invoke(addedAmmunition);
         }
 
         public void Empty()
         {
-            int removedAmmunition = StoredAmmunition;
-            StoredAmmunition = 0;
-            OnStoredAmmunitionChanged?.Invoke(-removedAmmunition);
+            int removedAmmunition = LoadedAmmunitionCount;
+            LoadedAmmunitionCount = 0;
+            OnLoadedAmmunitionCountChanged?.Invoke(-removedAmmunition);
         }
 
         public void Remove(int removedAmmunition)
         {
-            if (removedAmmunition > StoredAmmunition)
+            if (removedAmmunition > LoadedAmmunitionCount)
                 return;
-            StoredAmmunition -= removedAmmunition;
-            OnStoredAmmunitionChanged?.Invoke(-removedAmmunition);
+            LoadedAmmunitionCount -= removedAmmunition;
+            OnLoadedAmmunitionCountChanged?.Invoke(-removedAmmunition);
         }
     }
 }

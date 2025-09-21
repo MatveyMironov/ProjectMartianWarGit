@@ -13,8 +13,8 @@ namespace WeaponSystem.Feeder.Implementations
             _singleLoad = singleLoad;
         }
 
-        public int StoredAmmunition { get; private set; }
-        public event Action<int> OnStoredAmmunitionChanged;
+        public int LoadedAmmunitionCount { get; private set; }
+        public event Action<int> OnLoadedAmmunitionCountChanged;
 
         public void StartReload()
         {
@@ -23,28 +23,28 @@ namespace WeaponSystem.Feeder.Implementations
 
         public void FinishReload()
         {
-            if (StoredAmmunition == _capacity)
+            if (LoadedAmmunitionCount == _capacity)
                 return;
 
-            int availableSpace = _capacity - StoredAmmunition;
+            int availableSpace = _capacity - LoadedAmmunitionCount;
             int addedAmmunition = (_singleLoad <= availableSpace) ? _singleLoad : availableSpace;
-            StoredAmmunition += addedAmmunition;
-            OnStoredAmmunitionChanged?.Invoke(addedAmmunition);
+            LoadedAmmunitionCount += addedAmmunition;
+            OnLoadedAmmunitionCountChanged?.Invoke(addedAmmunition);
         }
 
         public void Empty()
         {
-            int removedAmmunition = (_singleLoad <= StoredAmmunition) ? _singleLoad : StoredAmmunition;
-            StoredAmmunition -= removedAmmunition;
-            OnStoredAmmunitionChanged?.Invoke(-removedAmmunition);
+            int removedAmmunition = (_singleLoad <= LoadedAmmunitionCount) ? _singleLoad : LoadedAmmunitionCount;
+            LoadedAmmunitionCount -= removedAmmunition;
+            OnLoadedAmmunitionCountChanged?.Invoke(-removedAmmunition);
         }
 
         public void Remove(int removedAmmunition)
         {
-            if (removedAmmunition > StoredAmmunition)
+            if (removedAmmunition > LoadedAmmunitionCount)
                 return;
-            StoredAmmunition -= removedAmmunition;
-            OnStoredAmmunitionChanged?.Invoke(-removedAmmunition);
+            LoadedAmmunitionCount -= removedAmmunition;
+            OnLoadedAmmunitionCountChanged?.Invoke(-removedAmmunition);
         }
     }
 }

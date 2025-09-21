@@ -65,7 +65,7 @@ namespace WeaponSystem.Receiver.Implementations
         {
             _chargingTimer = 0.0f;
 
-            if (_feeder.StoredAmmunition >= 1)
+            if (_feeder.LoadedAmmunitionCount >= 1)
             {
                 _feeder.Remove(1);
                 _isCharged = true;
@@ -81,7 +81,7 @@ namespace WeaponSystem.Receiver.Implementations
             _isCharged = false;
             _isDischarging = IsDischargingAutomatically;
 
-            if (_feeder.StoredAmmunition >= 1)
+            if (_feeder.LoadedAmmunitionCount >= 1)
             {
                 _isRecharging = true;
             }
