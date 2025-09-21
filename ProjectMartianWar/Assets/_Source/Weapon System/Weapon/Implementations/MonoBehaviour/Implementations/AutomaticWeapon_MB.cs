@@ -1,5 +1,7 @@
 ﻿using PositionProvider;
 using UnityEngine;
+using WeaponSystem.Feeder;
+using WeaponSystem.Feeder.Implementations;
 using WeaponSystem.Shooter;
 using WeaponSystem.Shooter.Implementations;
 using WeaponSystem.Shooter.ShooterFactory;
@@ -26,13 +28,13 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
 
         private float ShotDelay { get => 60.0f / rateOfFire; }
 
-        public int LoadedAmmunition { get; private set; }
-
         private IShooter _shooter;
+        private IFeeder _feeder;
 
         private void Start()
         {
             _shooter = shooter.CreateShooter();
+            _feeder = new FullyReloadedFeeder(magazineCapacity);
         }
 
         private void Update()
@@ -65,21 +67,21 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
 
         public override void StartReload()
         {
-            LoadedAmmunition = 0;
+            _feeder?.StartReload();
         }
 
         public override void FinishReload()
         {
-            LoadedAmmunition = magazineCapacity;
+            _feeder.FinishReload();
         }
 
         public override void Charge()
         {
             _chargingTimer = 0.0f;
 
-            if (LoadedAmmunition >= 1)
+            if (_feeder.StoredAmmunition >= 1)
             {
-                LoadedAmmunition--;
+                _feeder.Remove(1);
                 _isCharged = true;
             }
 
@@ -96,7 +98,7 @@ namespace WeaponSystem.Weapon.Implementations.MonoBeahaviourImplementation.Imple
             _isCharged = false;
             _isDischarging = false;
 
-            if (LoadedAmmunition >= 1)
+            if (_feeder.StoredAmmunition >= 1)
             {
                 _isRecharging = true;
             }
