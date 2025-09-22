@@ -3185,7 +3185,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponController: {fileID: 5347927420258988059}
-  weaponDataFactory: {fileID: 11400000, guid: 03ad92ceb702c3744adaafd16532b678, type: 2}
+  weaponDataFactory: {fileID: 11400000, guid: 51f4fe63880eaef4f85ab4f97e7af5f0, type: 2}
   aimPositionProvider: {fileID: 2667347164235357881}
   animator: {fileID: 6937997283437956948}
   gripPoint: {fileID: 303248291467073245}

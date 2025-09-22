@@ -42,11 +42,8 @@ namespace DemoTargetSystem
         {
             HealthPoints -= damagePoints;
             OnHealthPointsChanged?.Invoke(-damagePoints);
-
             if (HealthPoints <= 0)
-            {
                 Die();
-            }
         }
 
         private void Die()
