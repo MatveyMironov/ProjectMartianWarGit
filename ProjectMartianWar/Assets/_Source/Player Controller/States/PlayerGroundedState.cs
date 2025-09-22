@@ -35,6 +35,7 @@ public class PlayerGroundedState : APlayerState
         HandleMovement();
         HandleAnimation();
         HandleAimRig();
+        HandleLeftHandGripRigging();
     }
 
     public override void Exit()
@@ -82,5 +83,19 @@ public class PlayerGroundedState : APlayerState
         Context.AimRig.weight = Mathf.Lerp(Context.AimRig.weight, Context.AimRigTargetWeight, Context.AimTransitionSpeed * Time.deltaTime);
         if (Context.AimRig.weight < 0.01f)
             Context.AimRig.weight = 0.0f;
+    }
+
+    private void HandleLeftHandGripRigging()
+    {
+        if (Context.IsLeftHandGripping)
+        {
+            Context.LeftHandGripRig.weight = Mathf.Lerp(Context.LeftHandGripRig.weight, 1.0f, Context.LeftHandRigTransitionSpeed * Time.deltaTime);
+            if (Context.LeftHandGripRig.weight < 0.01f)
+                Context.LeftHandGripRig.weight = 0.0f;
+        }
+        else
+        {
+            Context.LeftHandGripRig.weight = 0.0f;
+        }
     }
 }

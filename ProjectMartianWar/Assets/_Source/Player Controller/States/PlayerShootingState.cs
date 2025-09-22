@@ -10,7 +10,7 @@ namespace PlayerController
 
         public override void Enter()
         {
-            Debug.Log("Shooting");
+            //Debug.Log("Shooting");
             Context.WeaponController.PullTheTrigger();
         }
 

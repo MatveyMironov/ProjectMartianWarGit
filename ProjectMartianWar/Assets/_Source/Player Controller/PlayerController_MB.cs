@@ -81,6 +81,13 @@ namespace PlayerController
         public Rig AimRig { get => aimRig; }
         public float AimTransitionSpeed { get => aimTransitionSpeed; }
 
+        [Header("Left Hand Grip Rig")]
+        [SerializeField] private Rig leftHandGripRig;
+        [SerializeField] private float leftHandGripTransitionSpeed;
+
+        public Rig LeftHandGripRig { get => leftHandGripRig; }
+        public float LeftHandRigTransitionSpeed { get => leftHandGripTransitionSpeed; }
+
         [Header("Reloading")]
         [SerializeField] private string animatorReloadingName;
 
@@ -134,6 +141,7 @@ namespace PlayerController
         public Vector3 HorizontalVelocity { get; set; }
         public Vector3 AppliedVelocity { get { return new(HorizontalVelocity.x, VerticalVelocity, HorizontalVelocity.z); } }
         public float AimRigTargetWeight { get; set; }
+        public bool IsLeftHandGripping { get; set; } = true;
 
         // State Machine
         private StateMachine _stateMachine;

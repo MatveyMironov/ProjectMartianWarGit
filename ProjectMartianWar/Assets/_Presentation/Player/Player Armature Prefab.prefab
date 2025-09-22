@@ -73,7 +73,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1128480076307740992}
   m_Layer: 16
-  m_Name: Left Hand Grip_target
+  m_Name: Left Hand Grip Target
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -87,13 +87,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 323044214504365889}
   serializedVersion: 2
-  m_LocalRotation: {x: 0.8986759, y: -0.04431017, z: -0.43366098, w: 0.048543148}
-  m_LocalPosition: {x: 0.115415014, y: 0.009409218, z: 0.015966581}
-  m_LocalScale: {x: 0.09999998, y: 0.10000005, z: 0.09999998}
+  m_LocalRotation: {x: 0.8001032, y: -0.19134171, z: 0.46193978, w: 0.33141357}
+  m_LocalPosition: {x: 0.07, y: -0.2, z: -0.06}
+  m_LocalScale: {x: 0, y: 0, z: 0}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 6361342919095974540}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 135, y: -60, z: 0}
 --- !u!1 &712434435987819103
 GameObject:
   m_ObjectHideFlags: 0
@@ -254,6 +254,62 @@ Transform:
   - {fileID: 1774357400888319378}
   m_Father: {fileID: 6766681869867264322}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1685154654929395289
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 8430359536719768553}
+  - component: {fileID: 3033379665935442672}
+  m_Layer: 16
+  m_Name: Left Hand Grip
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &8430359536719768553
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685154654929395289}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 7713345628555790710}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &3033379665935442672
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1685154654929395289}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aeda7bfbf984f2a4da5ab4b8967b115d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Weight: 1
+  m_Data:
+    m_Root: {fileID: 3152781966905444624}
+    m_Mid: {fileID: 6093293120429542087}
+    m_Tip: {fileID: 589201772745490131}
+    m_Target: {fileID: 1128480076307740992}
+    m_Hint: {fileID: 5182589927793251344}
+    m_TargetPositionWeight: 1
+    m_TargetRotationWeight: 1
+    m_HintWeight: 1
+    m_MaintainTargetPositionOffset: 0
+    m_MaintainTargetRotationOffset: 0
 --- !u!1 &1781218728088143886
 GameObject:
   m_ObjectHideFlags: 0
@@ -362,7 +418,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e3c430f382484144e925c097c2d33cfe, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Weight: 1
+  m_Weight: 0
   m_Data:
     m_ConstrainedObject: {fileID: 1774357400888319378}
     m_SourceObjects:
@@ -549,6 +605,7 @@ Transform:
   - {fileID: 4539547417024968227}
   - {fileID: 6766681869867264322}
   - {fileID: 6540360166955207543}
+  - {fileID: 7713345628555790710}
   - {fileID: 1883428894441532821}
   - {fileID: 5588536116221288193}
   - {fileID: 750148751472759836}
@@ -714,6 +771,8 @@ MonoBehaviour:
   m_RigLayers:
   - m_Rig: {fileID: 8318440277006402108}
     m_Active: 1
+  - m_Rig: {fileID: 216219698829664658}
+    m_Active: 1
   m_Effectors: []
 --- !u!114 &6758663668108271884
 MonoBehaviour:
@@ -850,6 +909,8 @@ MonoBehaviour:
   animatorAimingName: IsAiming
   aimRig: {fileID: 8318440277006402108}
   aimTransitionSpeed: 10
+  leftHandGripRig: {fileID: 216219698829664658}
+  leftHandGripTransitionSpeed: 10
   animatorReloadingName: IsReloading
   shootingController: {fileID: 5347927420258988059}
   animatorShootName: Shoot
@@ -929,62 +990,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponController: {fileID: 5347927420258988059}
---- !u!1 &2829981732319472008
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 6348354667546742584}
-  - component: {fileID: 8388960407672461159}
-  m_Layer: 16
-  m_Name: Left Hand Grip
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!4 &6348354667546742584
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2829981732319472008}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 6540360166955207543}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &8388960407672461159
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2829981732319472008}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: aeda7bfbf984f2a4da5ab4b8967b115d, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_Weight: 1
-  m_Data:
-    m_Root: {fileID: 3152781966905444624}
-    m_Mid: {fileID: 6093293120429542087}
-    m_Tip: {fileID: 589201772745490131}
-    m_Target: {fileID: 1128480076307740992}
-    m_Hint: {fileID: 5182589927793251344}
-    m_TargetPositionWeight: 1
-    m_TargetRotationWeight: 1
-    m_HintWeight: 1
-    m_MaintainTargetPositionOffset: 0
-    m_MaintainTargetRotationOffset: 0
 --- !u!1 &2844898312598839655
 GameObject:
   m_ObjectHideFlags: 0
@@ -1487,14 +1492,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4319148965541915637}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.02, y: -0.09, z: -0.025}
+  m_LocalRotation: {x: 0, y: -0.7071068, z: 0.7071068, w: 0}
+  m_LocalPosition: {x: 0.01, y: -0.075, z: -0.025}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 8260486632434675150}
   m_Father: {fileID: 6361342919095974540}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 180}
 --- !u!1 &4421190719075215768
 GameObject:
   m_ObjectHideFlags: 0
@@ -1781,7 +1786,6 @@ Transform:
   m_Children:
   - {fileID: 6169049256356982832}
   - {fileID: 6467496475691906361}
-  - {fileID: 6348354667546742584}
   m_Father: {fileID: 6142235201286656158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &8318440277006402108
@@ -2495,7 +2499,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5182589927793251344}
   m_Layer: 16
-  m_Name: Left Hand Grip_hint
+  m_Name: Left Hand Grip Hint
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -2510,7 +2514,7 @@ Transform:
   m_GameObject: {fileID: 6752872084752737410}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.412, y: 0.095, z: 0.14}
+  m_LocalPosition: {x: 0.275, y: -0.241, z: -0.085}
   m_LocalScale: {x: 0.10000001, y: 0.09999997, z: 0.09999997}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3189,6 +3193,72 @@ MonoBehaviour:
   gripPoint: {fileID: 303248291467073245}
   muzzle: {fileID: 8260486632434675150}
   muzzlePosition: {x: 0, y: -0.3, z: -0.05}
+  leftHandGripTarget: {fileID: 1128480076307740992}
+  leftHandRigTargetPosition: {x: 0.06, y: -0.2, z: -0.05}
+  leftHandRigTargetRotationEuler: {x: 135, y: -60, z: 0}
+--- !u!1 &8517388018209014232
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7713345628555790710}
+  - component: {fileID: 216219698829664658}
+  m_Layer: 16
+  m_Name: Left Hand Grip Rig
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7713345628555790710
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8517388018209014232}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 8430359536719768553}
+  m_Father: {fileID: 6142235201286656158}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &216219698829664658
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8517388018209014232}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 70b342d8ce5c2fd48b8fa3147d48d1d1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_Weight: 0
+  m_Effectors:
+  - m_Transform: {fileID: 1128480076307740992}
+    m_Style:
+      shape: {fileID: 4300000, guid: 687b70eb9c49243639f9379f6965034f, type: 2}
+      color: {r: 1, g: 0, b: 0, a: 0.5}
+      size: 0.1
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    m_Visible: 1
+  - m_Transform: {fileID: 5182589927793251344}
+    m_Style:
+      shape: {fileID: 4300000, guid: e050c2b16fe384bd994474655a4b4968, type: 2}
+      color: {r: 1, g: 0, b: 0, a: 0.5}
+      size: 0.1
+      position: {x: 0, y: 0, z: 0}
+      rotation: {x: 0, y: 0, z: 0}
+    m_Visible: 1
 --- !u!1 &8605179819609060471
 GameObject:
   m_ObjectHideFlags: 0

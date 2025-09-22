@@ -10,10 +10,11 @@ namespace PlayerController
 
         public override void Enter()
         {
-            Debug.Log("Reloading");
+            //Debug.Log("Reloading");
             Context.Animator.SetBool(Context.AnimatorReloadingHash, true);
             Context.AimRigTargetWeight = 0.0f;
             Context.IsReloadingFinished = false;
+            Context.IsLeftHandGripping = false;
         }
 
         public override void Update()
@@ -25,6 +26,7 @@ namespace PlayerController
         {
             Context.Animator.SetBool(Context.AnimatorReloadingHash, false);
             Context.AimRigTargetWeight = 1.0f;
+            Context.IsLeftHandGripping = true;
         }
 
         public bool IsReloadingFinished()

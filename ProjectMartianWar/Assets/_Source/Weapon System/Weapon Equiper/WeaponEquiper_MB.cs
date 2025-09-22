@@ -26,6 +26,11 @@ namespace WeaponSystem.WeaponEquiper
         [SerializeField] private Transform muzzle;
         [SerializeField] private Vector3 muzzlePosition;
 
+        [Header("Left Hand Grip")]
+        [SerializeField] private Transform leftHandGripTarget;
+        [SerializeField] private Vector3 leftHandRigTargetPosition;
+        [SerializeField] private Vector3 leftHandRigTargetRotationEuler;
+
         private IWeaponMechanism _weaponMechanism;
 
         private void Start()
@@ -35,6 +40,8 @@ namespace WeaponSystem.WeaponEquiper
             muzzle.localPosition = muzzlePosition;
             Instantiate(weaponView, gripPoint);
             animator.runtimeAnimatorController = weaponAnimatorOverrideController;
+            leftHandGripTarget.localPosition = leftHandRigTargetPosition;
+            leftHandGripTarget.localEulerAngles = leftHandRigTargetRotationEuler;
         }
     }
 }
