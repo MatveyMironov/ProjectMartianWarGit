@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: c318d810d41c9864ea8d37c10236dd1f, type: 3}
-  m_Name: Assault Rifle Mechanism SO
+  m_Name: SMG Mechanism SO
   m_EditorClassIdentifier: 
   shooterFactory: {fileID: 11400000, guid: 873626aaed15f854580bf5c9628f91f8, type: 2}
   feederFactory: {fileID: 11400000, guid: a20d5c563848f414e869a28509d74b90, type: 2}

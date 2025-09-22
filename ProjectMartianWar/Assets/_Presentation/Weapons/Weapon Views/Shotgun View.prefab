@@ -96,7 +96,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3674132501224681328}
   m_Layer: 16
-  m_Name: Shotgun
+  m_Name: Shotgun View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

@@ -152,7 +152,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 36631f4aaf7eed145a6ee1a2501a3d70, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forwardSpeed: 1000
+  forwardSpeed: 100
   gravitationalAcceleration: 0
   deathTime: 10
   hitableLayers:

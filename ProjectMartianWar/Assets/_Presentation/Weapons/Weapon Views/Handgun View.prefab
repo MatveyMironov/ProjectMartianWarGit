@@ -129,7 +129,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1796614254578941200}
   m_Layer: 16
-  m_Name: Handgun
+  m_Name: Handgun View
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

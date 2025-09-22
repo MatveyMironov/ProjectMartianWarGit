@@ -1952,10 +1952,18 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 469103956}
+    - target: {fileID: 7343098802126504997, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
+      propertyPath: weaponData
+      value: 
+      objectReference: {fileID: 11400000, guid: 51f4fe63880eaef4f85ab4f97e7af5f0, type: 2}
     - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1898847023}
+    - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
+      propertyPath: aimTransitionSpeed
+      value: 5
+      objectReference: {fileID: 0}
     - target: {fileID: 7768162277023915329, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
