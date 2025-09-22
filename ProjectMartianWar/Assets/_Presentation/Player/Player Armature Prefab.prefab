@@ -908,7 +908,7 @@ MonoBehaviour:
   aimRotationSpeed: 10
   animatorAimingName: IsAiming
   aimRig: {fileID: 8318440277006402108}
-  aimTransitionSpeed: 10
+  aimTransitionSpeed: 5
   leftHandGripRig: {fileID: 216219698829664658}
   leftHandGripTransitionSpeed: 10
   animatorReloadingName: IsReloading
@@ -3185,17 +3185,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponController: {fileID: 5347927420258988059}
-  weaponMechanismFactory: {fileID: 11400000, guid: 0e45324c6019eab45a3b3aa15576846e, type: 2}
+  weaponDataFactory: {fileID: 11400000, guid: 03ad92ceb702c3744adaafd16532b678, type: 2}
   aimPositionProvider: {fileID: 2667347164235357881}
   animator: {fileID: 6937997283437956948}
-  weaponAnimatorOverrideController: {fileID: 22100000, guid: 26c776a1e4fbc9542ae2544d542e6cf4, type: 2}
-  weaponView: {fileID: 4612440740152369125, guid: 26f80a97144d9664bbec767335b89353, type: 3}
   gripPoint: {fileID: 303248291467073245}
   muzzle: {fileID: 8260486632434675150}
-  muzzlePosition: {x: 0, y: -0.3, z: -0.05}
   leftHandGripTarget: {fileID: 1128480076307740992}
-  leftHandRigTargetPosition: {x: 0.06, y: -0.2, z: -0.05}
-  leftHandRigTargetRotationEuler: {x: 135, y: -60, z: 0}
 --- !u!1 &8517388018209014232
 GameObject:
   m_ObjectHideFlags: 0

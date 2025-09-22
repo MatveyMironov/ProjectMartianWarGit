@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   weaponMechanismFactory: {fileID: 11400000, guid: 0e45324c6019eab45a3b3aa15576846e, type: 2}
   weaponAnimatorOverrideController: {fileID: 22100000, guid: 26c776a1e4fbc9542ae2544d542e6cf4, type: 2}
-  weaponView: {fileID: 4612440740152369125, guid: 26f80a97144d9664bbec767335b89353, type: 3}
+  weaponViewPrefab: {fileID: 4612440740152369125, guid: 26f80a97144d9664bbec767335b89353, type: 3}
   muzzlePosition: {x: 0, y: 0.05, z: 0.3}
   leftHandRigTargetPosition: {x: 0.06, y: -0.2, z: -0.05}
   leftHandRigTargetRotationEuler: {x: 135, y: -60, z: 0}

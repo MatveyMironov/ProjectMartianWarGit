@@ -35,10 +35,10 @@ namespace ProjectileSystem.Implementations
             _downwardSpeed += gravitationalAcceleration * Time.deltaTime;
         }
 
-        protected override void OnHit()
+        protected override void OnHit(RaycastHit hit)
         {
             // Create hit effect
-            Instantiate(hitEffectObject, transform.position + transform.forward * -0.01f, Quaternion.identity);
+            Instantiate(hitEffectObject, hit.point + transform.forward * -0.01f, Quaternion.identity);
             Destroy(gameObject);
         }
     }

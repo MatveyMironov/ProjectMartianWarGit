@@ -1,4 +1,3 @@
-using UnityEditor;
 using UnityEngine;
 
 namespace ProjectileSystem
@@ -17,7 +16,7 @@ namespace ProjectileSystem
             if (Physics.Linecast(transform.position, nextPosition, out RaycastHit hit, HitableLayers))
             {
                 transform.position = hit.point;
-                OnHit();
+                OnHit(hit);
             }
             else
             {
@@ -29,6 +28,6 @@ namespace ProjectileSystem
 
         protected abstract void OnUpdate();
 
-        protected abstract void OnHit();
+        protected abstract void OnHit(RaycastHit hit);
     }
 }

@@ -1,15 +1,14 @@
 using PositionProvider;
 using UnityEngine;
 using WeaponSystem.WeaponController;
-using WeaponSystem.WeaponData;
-using WeaponSystem.WeaponMechanism;
+using WeaponSystem.WeaponData.WeaponDataFactory;
 
 namespace WeaponSystem.WeaponEquiper
 {
     public class WeaponEquiper_MB : MonoBehaviour
     {
         [SerializeField] private WeaponController_MB weaponController;
-        [SerializeField] private WeaponData_SO weaponData;
+        [SerializeField] private WeaponDataFactory_SO weaponDataFactory;
 
         [Header("Mechanism")]
         [SerializeField] private APositionProvider_MB aimPositionProvider;
@@ -26,15 +25,21 @@ namespace WeaponSystem.WeaponEquiper
         [Header("Left Hand Grip")]
         [SerializeField] private Transform leftHandGripTarget;
 
-        private IWeaponMechanism _weaponMechanism;
-
         private void Start()
         {
-            _weaponMechanism = weaponData.WeaponMechanismFactory.CreateWeaponMechanism(muzzle, aimPositionProvider);
-            weaponController.ControlWeapon(_weaponMechanism);
+            // Create Weapon
+            WeaponData.WeaponData weaponData = weaponDataFactory.CreateWeaponData(muzzle, aimPositionProvider, gripPoint);
+
+            // Control Weapon
+            weaponController.ControlWeapon(weaponData.WeaponMechanism);
+
+            // Muzzle
             muzzle.localPosition = weaponData.MuzzlePosition;
-            Instantiate(weaponData.WeaponView, gripPoint);
+
+            // Animator Override Controller
             animator.runtimeAnimatorController = weaponData.WeaponAnimatorOverrideController;
+
+            // Left Hand Grip Rig
             leftHandGripTarget.localPosition = weaponData.LeftHandRigTargetPosition;
             leftHandGripTarget.localEulerAngles = weaponData.LeftHandRigTargetRotationEuler;
         }

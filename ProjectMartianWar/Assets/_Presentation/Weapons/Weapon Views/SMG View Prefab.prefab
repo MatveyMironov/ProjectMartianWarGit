@@ -131,7 +131,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2310507239718155898}
   m_Layer: 16
-  m_Name: SMG View
+  m_Name: SMG View Prefab
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
