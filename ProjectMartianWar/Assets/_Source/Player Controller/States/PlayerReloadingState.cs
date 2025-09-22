@@ -36,7 +36,7 @@ namespace PlayerController
 
         public bool CanReload()
         {
-            return Context.WeaponController.ControlsWeapon;
+            return Context.WeaponController.ControledWeaponMechanism != null;
         }
     }
 }

@@ -582,6 +582,7 @@ GameObject:
   - component: {fileID: 1217137780379372268}
   - component: {fileID: 2667347164235357881}
   - component: {fileID: 5483780415689487763}
+  - component: {fileID: 7025524408581984841}
   m_Layer: 16
   m_Name: Player Armature Prefab
   m_TagString: Player
@@ -990,6 +991,19 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weaponController: {fileID: 5347927420258988059}
+--- !u!114 &7025524408581984841
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2730526207237060126}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cd1d42c4831bfba449bab5e1ca71ce34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponSelector: {fileID: 8503333418697548770}
 --- !u!1 &2844898312598839655
 GameObject:
   m_ObjectHideFlags: 0
@@ -3138,6 +3152,8 @@ GameObject:
   - component: {fileID: 5588536116221288193}
   - component: {fileID: 5347927420258988059}
   - component: {fileID: 7343098802126504997}
+  - component: {fileID: 2768570366426844839}
+  - component: {fileID: 8503333418697548770}
   m_Layer: 16
   m_Name: Weapon
   m_TagString: Untagged
@@ -3184,13 +3200,43 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 17a80b3d35efd2342906223c07123f54, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  weaponController: {fileID: 5347927420258988059}
-  weaponDataFactory: {fileID: 11400000, guid: 51f4fe63880eaef4f85ab4f97e7af5f0, type: 2}
-  aimPositionProvider: {fileID: 2667347164235357881}
-  animator: {fileID: 6937997283437956948}
-  gripPoint: {fileID: 303248291467073245}
   muzzle: {fileID: 8260486632434675150}
+  weaponController: {fileID: 5347927420258988059}
+  animator: {fileID: 6937997283437956948}
   leftHandGripTarget: {fileID: 1128480076307740992}
+  feederUI: {fileID: 0}
+--- !u!114 &2768570366426844839
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8432449454525064481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 24325670c82e20a4b8cb425dd87f2d9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponSelector: {fileID: 8503333418697548770}
+  weaponDataFactory1: {fileID: 11400000, guid: 51f4fe63880eaef4f85ab4f97e7af5f0, type: 2}
+  weaponDataFactory2: {fileID: 11400000, guid: 03ad92ceb702c3744adaafd16532b678, type: 2}
+  muzzle: {fileID: 8260486632434675150}
+  aimPositionProvider: {fileID: 2667347164235357881}
+  gripPoint: {fileID: 303248291467073245}
+--- !u!114 &8503333418697548770
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8432449454525064481}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6a5afe6da63f64741aa204456782231f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  weaponEquiper: {fileID: 7343098802126504997}
+  weaponSlots: 2
 --- !u!1 &8517388018209014232
 GameObject:
   m_ObjectHideFlags: 0

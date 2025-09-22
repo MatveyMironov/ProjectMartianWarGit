@@ -141,7 +141,7 @@ namespace PlayerController
         public Vector3 HorizontalVelocity { get; set; }
         public Vector3 AppliedVelocity { get { return new(HorizontalVelocity.x, VerticalVelocity, HorizontalVelocity.z); } }
         public float AimRigTargetWeight { get; set; }
-        public bool IsLeftHandGripping { get; set; } = true;
+        public bool IsLeftHandGripping { get; set; }
 
         // State Machine
         private StateMachine _stateMachine;

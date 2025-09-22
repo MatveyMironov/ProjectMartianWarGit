@@ -1,4 +1,3 @@
-using System;
 using UnityEngine;
 using WeaponSystem.WeaponMechanism;
 
@@ -6,31 +5,21 @@ namespace WeaponSystem.WeaponController
 {
     public class WeaponController_MB : MonoBehaviour
     {
-        private IWeaponMechanism _weaponMechanism;
-
-        public bool ControlsWeapon { get => _weaponMechanism != null; }
-
-        public event Action<IWeaponMechanism> OnWeaponEquiped;
+        public IWeaponMechanism ControledWeaponMechanism { get; set; }
 
         private void Update()
         {
-            _weaponMechanism?.FunctioningTick();
+            ControledWeaponMechanism?.FunctioningTick();
         }
 
-        public void ControlWeapon(IWeaponMechanism weaponMechanism)
-        {
-            _weaponMechanism = weaponMechanism;
-            OnWeaponEquiped?.Invoke(weaponMechanism);
-        }
+        public void PullTheTrigger() => ControledWeaponMechanism?.PullTheTrigger();
 
-        public void PullTheTrigger() => _weaponMechanism?.PullTheTrigger();
+        public void ReleaseTheTrigger() => ControledWeaponMechanism?.ReleaseTheTrigger();
 
-        public void ReleaseTheTrigger() => _weaponMechanism?.ReleaseTheTrigger();
+        public void StartReload() => ControledWeaponMechanism?.StartReload();
 
-        public void StartReload() => _weaponMechanism?.StartReload();
+        public void FinishReload() => ControledWeaponMechanism?.FinishReload();
 
-        public void FinishReload() => _weaponMechanism?.FinishReload();
-
-        public void Charge() => _weaponMechanism?.Charge();
+        public void Charge() => ControledWeaponMechanism?.Charge();
     }
 }

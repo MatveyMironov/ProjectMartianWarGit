@@ -1,47 +1,52 @@
-using PositionProvider;
 using UnityEngine;
+using WeaponSystem.Feeder.UI;
 using WeaponSystem.WeaponController;
-using WeaponSystem.WeaponData.WeaponDataFactory;
 
 namespace WeaponSystem.WeaponEquiper
 {
-    public class WeaponEquiper_MB : MonoBehaviour
+    public class WeaponEquiper_MB : MonoBehaviour, IWeaponEquiper
     {
-        [SerializeField] private WeaponController_MB weaponController;
-        [SerializeField] private WeaponDataFactory_SO weaponDataFactory;
+        [Header("Muzzle")]
+        [SerializeField] private Transform muzzle;
 
-        [Header("Mechanism")]
-        [SerializeField] private APositionProvider_MB aimPositionProvider;
+        [Header("Controller")]
+        [SerializeField] private WeaponController_MB weaponController;
 
         [Header("Animator")]
         [SerializeField] private Animator animator;
 
-        [Header("View")]
-        [SerializeField] private Transform gripPoint;
-
-        [Header("Muzzle")]
-        [SerializeField] private Transform muzzle;
-
         [Header("Left Hand Grip")]
         [SerializeField] private Transform leftHandGripTarget;
 
-        private void Start()
+        [Header("Weapon UI")]
+        [SerializeField] private FeederUI_MB feederUI;
+
+        private WeaponData.WeaponData _equipedWeapon;
+
+        public void EquipWeapon(WeaponData.WeaponData weapon)
         {
-            // Create Weapon
-            WeaponData.WeaponData weaponData = weaponDataFactory.CreateWeaponData(muzzle, aimPositionProvider, gripPoint);
+            _equipedWeapon?.WeaponView.SetActive(false);
 
             // Control Weapon
-            weaponController.ControlWeapon(weaponData.WeaponMechanism);
+            weaponController.ControledWeaponMechanism = weapon.WeaponMechanism;
 
             // Muzzle
-            muzzle.localPosition = weaponData.MuzzlePosition;
+            muzzle.localPosition = weapon.MuzzlePosition;
 
             // Animator Override Controller
-            animator.runtimeAnimatorController = weaponData.WeaponAnimatorOverrideController;
+            animator.runtimeAnimatorController = weapon.WeaponAnimatorOverrideController;
 
             // Left Hand Grip Rig
-            leftHandGripTarget.localPosition = weaponData.LeftHandRigTargetPosition;
-            leftHandGripTarget.localEulerAngles = weaponData.LeftHandRigTargetRotationEuler;
+            leftHandGripTarget.localPosition = weapon.LeftHandRigTargetPosition;
+            leftHandGripTarget.localEulerAngles = weapon.LeftHandRigTargetRotationEuler;
+
+            // UI
+            feederUI.DisplayFeeder(weapon.WeaponMechanism);
+
+            // View
+            weapon.WeaponView.SetActive(true);
+
+            _equipedWeapon = weapon;
         }
     }
 }

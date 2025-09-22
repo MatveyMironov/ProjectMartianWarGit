@@ -26,7 +26,7 @@ namespace PlayerController
 
         public bool CanShoot()
         {
-            return Context.WeaponController.ControlsWeapon;
+            return Context.WeaponController.ControledWeaponMechanism != null;
         }
     }
 }

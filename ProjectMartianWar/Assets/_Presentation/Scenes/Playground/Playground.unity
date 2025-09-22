@@ -2196,6 +2196,10 @@ PrefabInstance:
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 469103956}
+    - target: {fileID: 7343098802126504997, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
+      propertyPath: feederUI
+      value: 
+      objectReference: {fileID: 1079309712}
     - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: mainCamera
       value: 
