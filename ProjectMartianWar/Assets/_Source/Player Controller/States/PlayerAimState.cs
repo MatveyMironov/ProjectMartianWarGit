@@ -44,11 +44,12 @@ namespace PlayerController
 
         public override void Exit()
         {
+            _movementStateMachine.SetState(EmptyState.Instance);
+            _weaponStateMachine.SetState(EmptyState.Instance);
+
             Context.AimController.StopAiming();
             Context.AimRigTargetWeight = 0.0f;
             Context.Animator.SetBool(Context.AnimatorAimingHash, false);
-
-            _movementStateMachine.SetState(EmptyState.Instance);
         }
 
         private void RotateToAim()
