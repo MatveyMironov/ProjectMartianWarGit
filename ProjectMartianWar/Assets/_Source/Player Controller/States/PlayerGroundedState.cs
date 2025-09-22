@@ -4,8 +4,6 @@ using UnityEngine;
 
 public class PlayerGroundedState : APlayerState
 {
-    private float _speed;
-
     private readonly StateMachine _stateMachine;
 
     public PlayerGroundedState(PlayerController_MB context,
@@ -17,6 +15,9 @@ public class PlayerGroundedState : APlayerState
         _stateMachine.AddAnyTransition(freeMovementState, () => !Context.IsAiming);
         _stateMachine.SetState(EmptyState.Instance);
     }
+
+    private float _speed;
+    private Vector2 _direction;
 
     public override void Enter()
     {
@@ -32,6 +33,7 @@ public class PlayerGroundedState : APlayerState
         CalculateTargetRotation();
         _stateMachine.Tick();
         HandleMovement();
+        HandleAnimation();
         HandleAimRig();
     }
 
@@ -61,13 +63,24 @@ public class PlayerGroundedState : APlayerState
         // Calculate and apply velocity to player character
         Vector3 targetDirection = Quaternion.Euler(0.0f, Context.TargetRotation, 0.0f) * Vector3.forward;
         Context.HorizontalVelocity = targetDirection.normalized * _speed;
+    }
 
-        // Set movement animations
+    private void HandleAnimation()
+    {
+        if (Context.MovementRelativeDirection != Vector2.zero)
+        {
+            _direction = Vector2.Lerp(_direction, Context.MovementRelativeDirection, Context.SpeedChangeRate * Time.deltaTime);
+        }
+
         Context.Animator.SetFloat(Context.AnimatorSpeedHash, _speed);
+        Context.Animator.SetFloat(Context.AnimatorVelocityXHash, _direction.x * _speed / Context.WalkingSpeed);
+        Context.Animator.SetFloat(Context.AnimatorVelocityYHash, _direction.y * _speed / Context.WalkingSpeed);
     }
 
     private void HandleAimRig()
     {
-        Context.AimRig.weight = Mathf.MoveTowards(Context.AimRig.weight, Context.AimRigTargetWeight, Context.AimTransitionSpeed * Time.deltaTime);
+        Context.AimRig.weight = Mathf.Lerp(Context.AimRig.weight, Context.AimRigTargetWeight, Context.AimTransitionSpeed * Time.deltaTime);
+        if (Context.AimRig.weight < 0.01f)
+            Context.AimRig.weight = 0.0f;
     }
 }

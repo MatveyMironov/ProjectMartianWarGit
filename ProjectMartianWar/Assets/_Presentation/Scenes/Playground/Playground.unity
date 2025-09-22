@@ -1458,17 +1458,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2070925441746177912, guid: a1a802ecaf6775746bb2a929fb554ad8, type: 3}
   m_PrefabInstance: {fileID: 1402827283}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1432484086 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8318440277006402108, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-  m_PrefabInstance: {fileID: 5357301534306180266}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 70b342d8ce5c2fd48b8fa3147d48d1d1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1487986089
 GameObject:
   m_ObjectHideFlags: 0
@@ -1919,18 +1908,6 @@ PrefabInstance:
       propertyPath: crosshairImage
       value: 
       objectReference: {fileID: 1857052202}
-    - target: {fileID: 5166475231059789950, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Weight
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 5166475231059789950, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 5166475231059789950, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Data.m_SourceObjects.m_Item0.transform
-      value: 
-      objectReference: {fileID: 469103956}
     - target: {fileID: 6142235201286656158, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.21553
@@ -1971,55 +1948,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6937997283437956948, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_WarningMessage
-      value: "\nBinding warning: Some generic clip(s) animate transforms that are
-        already bound by a Humanoid avatar. These transforms can only be changed
-        by Humanoid clips.\n\tTransform 'Left_LowerArm'\n\tTransform 'Spine'\n\tTransform
-        'Right_Shoulder'\n\tTransform 'Left_Hand'\n\tTransform 'Right_UpperArm'\n\tTransform
-        'Right_LowerArm'\n\tTransform 'Hips'\n\tTransform 'Left_UpperArm'\n\tTransform
-        'Right_Hand'\n\tTransform 'Left_LowerArm'\n\tand more ..."
-      objectReference: {fileID: 0}
-    - target: {fileID: 7109807958257473648, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Data.m_MaxLimit
-      value: 30
-      objectReference: {fileID: 0}
-    - target: {fileID: 7109807958257473648, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Data.m_MinLimit
-      value: -30
-      objectReference: {fileID: 0}
-    - target: {fileID: 7109807958257473648, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Data.m_Offset.y
-      value: 45
-      objectReference: {fileID: 0}
     - target: {fileID: 7109807958257473648, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
       objectReference: {fileID: 469103956}
-    - target: {fileID: 7343098802126504997, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: aimRig
-      value: 
-      objectReference: {fileID: 1432484086}
-    - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Enabled
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: mainCamera
       value: 
       objectReference: {fileID: 1898847023}
-    - target: {fileID: 7390048283685061342, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: aimTransitionSpeed
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7768162277023915329, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
-      propertyPath: m_Weight
-      value: 0.9
-      objectReference: {fileID: 0}
     - target: {fileID: 7768162277023915329, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
       propertyPath: m_Data.m_SourceObjects.m_Item0.transform
       value: 
@@ -2029,8 +1965,7 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 481716118}
     m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 2192646626402460080, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}
+    m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: f6e099458aaf59b4eb081342c97154e2, type: 3}

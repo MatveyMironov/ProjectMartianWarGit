@@ -124,6 +124,7 @@ namespace PlayerController
         public bool IsReloading { get; private set; }
         public bool IsShooting { get; private set; }
         public bool IsJumping { get; set; }
+
         public bool IsReloadingFinished { get; set; }
 
         // Fields changed by states

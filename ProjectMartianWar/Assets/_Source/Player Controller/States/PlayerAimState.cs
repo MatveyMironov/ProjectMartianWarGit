@@ -39,7 +39,6 @@ namespace PlayerController
         {
             _movementStateMachine.Tick();
             _weaponStateMachine.Tick();
-            HandleAnimation();
             RotateToAim();
         }
 
@@ -50,15 +49,6 @@ namespace PlayerController
             Context.Animator.SetBool(Context.AnimatorAimingHash, false);
 
             _movementStateMachine.SetState(EmptyState.Instance);
-        }
-
-        private void HandleAnimation()
-        {
-            // TODO: better way to find out movement speed
-
-            // Set movement animations
-            Context.Animator.SetFloat(Context.AnimatorVelocityXHash, Context.MovementRelativeDirection.x * 2.0f);
-            Context.Animator.SetFloat(Context.AnimatorVelocityYHash, Context.MovementRelativeDirection.y * 2.0f);
         }
 
         private void RotateToAim()
