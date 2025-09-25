@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7d237536b1c65104884744c292683cd2, type: 3}
   m_Name: Test Single Projectile Shooter SO
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 3820149143869207049, guid: 9ae8cab84bd136443864847ad4f9f509, type: 3}
+  projectilePrefab: {fileID: 3820149143869207049, guid: d85033c1abbcfe746b55692b2bd0bce2, type: 3}
