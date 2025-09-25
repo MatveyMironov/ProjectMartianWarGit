@@ -12,7 +12,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 51aa6c1694b57444b91b3e5a50b6e910, type: 3}
   m_Name: Test Six Projectile Ring Shooter SO
   m_EditorClassIdentifier: 
-  projectilePrefab: {fileID: 3820149143869207049, guid: 9ae8cab84bd136443864847ad4f9f509, type: 3}
+  projectileData:
+    gravitationalAcceleration: 0
+    forwardSpeed: 250
+    deathTime: 2
+    damage: 10
+    hitEffectObject: {fileID: 4021103657954561961, guid: d9361cb06c06d3e4389dc524a8426c3e, type: 3}
+    disableDelay: 0.5
   ringConfiguration:
     shotsCount: 6
     ringAngle: 1

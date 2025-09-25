@@ -1631,7 +1631,7 @@ MonoBehaviour:
   startPoolSize: 100
   defaultPoolExpand: 100
   maxPoolSize: 1000
-  projectilePrefab: {fileID: -1138687549221401090, guid: 9ae8cab84bd136443864847ad4f9f509, type: 3}
+  projectilePrefab: {fileID: 6314622570700930525, guid: 2a3707a6b929a6a45938802ad17feb62, type: 3}
   projectilesRoot: {fileID: 1599267023}
 --- !u!4 &1599267023
 Transform:

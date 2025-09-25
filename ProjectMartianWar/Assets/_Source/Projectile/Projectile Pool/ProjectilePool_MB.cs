@@ -7,7 +7,7 @@ namespace ProjectileSystem.ProjectilePool
         [SerializeField] private int startPoolSize;
         [SerializeField] private int defaultPoolExpand;
         [SerializeField] private int maxPoolSize;
-        [SerializeField] private AProjectile_MB projectilePrefab;
+        [SerializeField] private Projectile_MB projectilePrefab;
         [SerializeField] private Transform projectilesRoot;
 
         private ProjectilePool _projectilePool;
@@ -25,7 +25,7 @@ namespace ProjectileSystem.ProjectilePool
             ProjectilePool.ClearPool();
         }
 
-        public bool TryGetObject(out AProjectile_MB projectile)
+        public bool TryGetObject(out Projectile_MB projectile)
         {
             return ProjectilePool.TryGetObject(out projectile);
         }

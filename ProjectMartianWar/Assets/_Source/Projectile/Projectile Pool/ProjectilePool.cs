@@ -3,15 +3,15 @@ using UnityEngine;
 
 namespace ProjectileSystem.ProjectilePool
 {
-    public class ProjectilePool : GenericPool<AProjectile_MB>
+    public class ProjectilePool : GenericPool<Projectile_MB>
     {
         private readonly Transform _projectilesRoot;
-        private readonly AProjectile_MB _projectilePrefab;
+        private readonly Projectile_MB _projectilePrefab;
 
         public ProjectilePool(int startPoolSize,
                               int defaultPoolSize,
                               int maxPoolSize,
-                              AProjectile_MB projectilePrefab,
+                              Projectile_MB projectilePrefab,
                               Transform projectilesRoot) : base(startPoolSize,
                                                                 defaultPoolSize,
                                                                 maxPoolSize)
@@ -22,9 +22,9 @@ namespace ProjectileSystem.ProjectilePool
             CreatePool();
         }
 
-        protected override AProjectile_MB CreateObject()
+        protected override Projectile_MB CreateObject()
         {
-            AProjectile_MB projectile = Object.Instantiate(_projectilePrefab, _projectilesRoot);
+            Projectile_MB projectile = Object.Instantiate(_projectilePrefab, _projectilesRoot);
             projectile.gameObject.SetActive(false);
             return projectile;
         }

@@ -1,4 +1,5 @@
-﻿using ProjectileSystem.ProjectilePool;
+﻿using ProjectileSystem;
+using ProjectileSystem.ProjectilePool;
 using System;
 using UnityEngine;
 
@@ -7,11 +8,13 @@ namespace WeaponSystem.Shooter.Implementations
     public class MultipleProjectileRingShooter : IShooter
     {
         private readonly ProjectilePool_MB _projectilePool;
+        private readonly Projectile_MB.ProjectileData _projectileData;
         private readonly RingConfiguration _ringConfiguration;
 
-        public MultipleProjectileRingShooter(ProjectilePool_MB projectilePool, RingConfiguration ringConfiguration)
+        public MultipleProjectileRingShooter(ProjectilePool_MB projectilePool, Projectile_MB.ProjectileData projectileData, RingConfiguration ringConfiguration)
         {
             _projectilePool = projectilePool != null ? projectilePool : throw new ArgumentNullException(nameof(projectilePool));
+            _projectileData = projectileData;
             _ringConfiguration = ringConfiguration ?? throw new ArgumentNullException(nameof(ringConfiguration));
         }
 
@@ -30,7 +33,7 @@ namespace WeaponSystem.Shooter.Implementations
                 if (_projectilePool.TryGetObject(out var projectile))
                 {
                     projectile.transform.SetPositionAndRotation(muzzlePosition, shotRotation);
-                    projectile.gameObject.SetActive(true);
+                    projectile.Setup(_projectileData);
                 }
             }
         }

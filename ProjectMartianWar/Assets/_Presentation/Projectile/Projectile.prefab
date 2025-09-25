@@ -10,9 +10,9 @@ GameObject:
   m_Component:
   - component: {fileID: 2536584315724845437}
   - component: {fileID: 8417515001848930735}
-  - component: {fileID: 8866989217726142715}
+  - component: {fileID: 6314622570700930525}
   m_Layer: 0
-  m_Name: Plasma Bolt 1
+  m_Name: Projectile
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -140,7 +140,7 @@ TrailRenderer:
   m_Autodestruct: 0
   m_Emitting: 1
   m_ApplyActiveColorSpace: 1
---- !u!114 &8866989217726142715
+--- !u!114 &6314622570700930525
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -149,13 +149,15 @@ MonoBehaviour:
   m_GameObject: {fileID: 3820149143869207049}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 36631f4aaf7eed145a6ee1a2501a3d70, type: 3}
+  m_Script: {fileID: 11500000, guid: b2f3047cf8487f243ab8ba02065dad41, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forwardSpeed: 500
+  forwardSpeed: 250
   gravitationalAcceleration: 0
-  deathTime: 10
+  deathTime: 2
   hitableLayers:
     serializedVersion: 2
-    m_Bits: 1
+    m_Bits: 65537
   hitEffectObject: {fileID: 4021103657954561961, guid: d9361cb06c06d3e4389dc524a8426c3e, type: 3}
+  disableDelay: 0.5
+  damage: 1

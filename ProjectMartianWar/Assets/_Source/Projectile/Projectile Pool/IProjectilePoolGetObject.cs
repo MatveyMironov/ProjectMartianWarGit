@@ -2,6 +2,6 @@
 {
     public interface IProjectilePoolGetObject
     {
-        public bool TryGetObject(out AProjectile_MB projectile);
+        public bool TryGetObject(out Projectile_MB projectile);
     }
 }
