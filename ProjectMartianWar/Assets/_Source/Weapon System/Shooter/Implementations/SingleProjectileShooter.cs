@@ -7,12 +7,12 @@ using WeaponSystem.Shooter;
 public class SingleProjectileShooter : IShooter
 {
     private readonly ProjectilePool_MB _projectilePool;
-    private readonly Projectile_MB.ProjectileData _projectileData;
+    private readonly Projectile_MB.ProjectileConfiguration _projectileConfiguration;
 
-    public SingleProjectileShooter(ProjectilePool_MB projectilePool, Projectile_MB.ProjectileData projectileData)
+    public SingleProjectileShooter(ProjectilePool_MB projectilePool, Projectile_MB.ProjectileConfiguration projectileConfiguration)
     {
         _projectilePool = projectilePool != null ? projectilePool : throw new ArgumentNullException(nameof(projectilePool));
-        _projectileData = projectileData;
+        _projectileConfiguration = projectileConfiguration;
     }
 
     public void Shoot(Vector3 muzzlePosition, Quaternion muzzleRotation)
@@ -20,7 +20,7 @@ public class SingleProjectileShooter : IShooter
         if (_projectilePool.TryGetObject(out var projectile))
         {
             projectile.transform.SetPositionAndRotation(muzzlePosition, muzzleRotation);
-            projectile.Setup(_projectileData);
+            projectile.Setup(_projectileConfiguration);
         }
     }
 }

@@ -6,11 +6,14 @@ using UnityEngine;
 
 namespace ProjectileSystem
 {
+    [RequireComponent(typeof(TrailRenderer))]
     public class Projectile_MB : MonoBehaviour, IPoolable<Projectile_MB>
     {
         [SerializeField] private LayerMask hitableLayers;
 
-        private ProjectileData _projectileData;
+        private TrailRenderer _trailRenderer;
+
+        private ProjectileConfiguration _projectileData;
 
         private float _downwardSpeed;
         private float _lifeTime;
@@ -18,6 +21,11 @@ namespace ProjectileSystem
         private bool _isActive;
 
         public event Action<Projectile_MB> OnObjectDisabled;
+
+        private void Awake()
+        {
+            _trailRenderer = GetComponent<TrailRenderer>();
+        }
 
         protected virtual void Update()
         {
@@ -46,12 +54,21 @@ namespace ProjectileSystem
             }
         }
 
-        public void Setup(ProjectileData projectileData)
+        public void Setup(ProjectileConfiguration projectileConfiguration)
         {
-            _projectileData = projectileData;
+            _projectileData = projectileConfiguration;
             _lifeTime = 0.0f;
             _isActive = true;
+            SetupTrailRenderer(projectileConfiguration.ProjectileTrailRendererConfiguration);
             gameObject.SetActive(true);
+
+            void SetupTrailRenderer(ProjectileConfiguration.TrailRendererConfiguration trailRendererConfiguration)
+            {
+                _trailRenderer.widthCurve = trailRendererConfiguration.WidthCurve;
+                _trailRenderer.time = trailRendererConfiguration.Time;
+                _trailRenderer.colorGradient = trailRendererConfiguration.ColorGradient;
+                _trailRenderer.materials = trailRendererConfiguration.Materials;
+            }
         }
 
         private void OnHit(RaycastHit hit)
@@ -106,21 +123,38 @@ namespace ProjectileSystem
         }
 
         [Serializable]
-        public struct ProjectileData
+        public struct ProjectileConfiguration
         {
-            [SerializeField] private float gravitationalAcceleration;
             [SerializeField] private float forwardSpeed;
+            [SerializeField] private float gravitationalAcceleration;
             [SerializeField] private float deathTime;
             [SerializeField] private int damage;
             [SerializeField] private GameObject hitEffectObject;
             [SerializeField] private float disableDelay;
 
-            public readonly float GravitationalAcceleration { get => gravitationalAcceleration; }
+            [Space]
+            [SerializeField] private TrailRendererConfiguration trailRendererConfiguration;
+
             public readonly float ForwardSpeed { get => forwardSpeed; }
+            public readonly float GravitationalAcceleration { get => gravitationalAcceleration; }
             public readonly float DeathTime { get => deathTime; }
             public readonly int Damage { get => damage; }
             public readonly GameObject HitEffectObject { get => hitEffectObject; }
             public readonly float DisableDelay { get => disableDelay; }
+            public readonly TrailRendererConfiguration ProjectileTrailRendererConfiguration { get => trailRendererConfiguration; }
+
+            [Serializable]
+            public struct TrailRendererConfiguration
+            {
+                [SerializeField] private AnimationCurve widthCurve;
+                [SerializeField] private float time;
+                [SerializeField] private Gradient colorGradient;
+                [SerializeField] public Material[] Materials;
+
+                public readonly AnimationCurve WidthCurve { get => widthCurve; }
+                public readonly float Time { get => time; }
+                public readonly Gradient ColorGradient { get => colorGradient; }
+            }
         }
     }
 }
