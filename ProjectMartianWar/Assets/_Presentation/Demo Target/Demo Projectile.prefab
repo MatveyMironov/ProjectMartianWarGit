@@ -152,11 +152,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: aa46c6a18780bfd4384ac161b4dbdea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  forwardSpeed: 100
+  forwardSpeed: 500
   gravitationalAcceleration: 0
-  deathTime: 10
+  deathTime: 5
   hitableLayers:
     serializedVersion: 2
     m_Bits: 1
   hitEffectObject: {fileID: 4021103657954561961, guid: d9361cb06c06d3e4389dc524a8426c3e, type: 3}
+  disableDelay: 1
   damage: 10

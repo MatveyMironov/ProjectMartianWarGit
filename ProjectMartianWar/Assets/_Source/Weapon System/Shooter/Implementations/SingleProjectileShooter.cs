@@ -1,18 +1,23 @@
+using ProjectileSystem.ProjectilePool;
 using System;
 using UnityEngine;
 using WeaponSystem.Shooter;
 
 public class SingleProjectileShooter : IShooter
 {
-    private readonly GameObject _projectilePrefab;
+    private readonly ProjectilePool_MB _projectilePool;
 
-    public SingleProjectileShooter(GameObject projectilePrefab)
+    public SingleProjectileShooter(ProjectilePool_MB projectilePool)
     {
-        _projectilePrefab = projectilePrefab != null ? projectilePrefab : throw new ArgumentNullException(nameof(projectilePrefab));
+        _projectilePool = projectilePool != null ? projectilePool : throw new ArgumentNullException(nameof(projectilePool));
     }
 
     public void Shoot(Vector3 muzzlePosition, Quaternion muzzleRotation)
     {
-        UnityEngine.Object.Instantiate(_projectilePrefab, muzzlePosition, muzzleRotation);
+        if (_projectilePool.TryGetObject(out var projectile))
+        {
+            projectile.transform.SetPositionAndRotation(muzzlePosition, muzzleRotation);
+            projectile.gameObject.SetActive(true);
+        }
     }
 }

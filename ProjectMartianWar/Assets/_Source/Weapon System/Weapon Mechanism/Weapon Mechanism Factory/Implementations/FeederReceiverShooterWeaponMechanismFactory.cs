@@ -1,4 +1,5 @@
 using PositionProvider;
+using ProjectileSystem.ProjectilePool;
 using UnityEngine;
 using WeaponSystem.Feeder;
 using WeaponSystem.Feeder.FeederFactory;
@@ -17,9 +18,9 @@ namespace WeaponSystem.WeaponMechanism.WeaponMechanismFactory.Implementations
         [SerializeField] private AFeederFactory_SO feederFactory;
         [SerializeField] private AReceiverFactory_SO receiverFactory;
 
-        public override IWeaponMechanism CreateWeaponMechanism(Transform muzzle, APositionProvider_MB aimPositionProvider)
+        public override IWeaponMechanism CreateWeaponMechanism(ProjectilePool_MB projectilePool, Transform muzzle, APositionProvider_MB aimPositionProvider)
         {
-            IShooter shooter = shooterFactory.CreateShooter();
+            IShooter shooter = shooterFactory.CreateShooter(projectilePool);
             IFeeder feeder = feederFactory.CreateFeeder();
             IReceiver receiver = receiverFactory.CreateReceiver(shooter, feeder);
 

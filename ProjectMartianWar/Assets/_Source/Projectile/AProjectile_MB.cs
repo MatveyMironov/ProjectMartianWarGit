@@ -1,13 +1,18 @@
+using ObjectPoolSystem;
+using ProjectileSystem.Implementations;
+using System;
 using UnityEngine;
 
 namespace ProjectileSystem
 {
-    public abstract class AProjectile_MB : MonoBehaviour
+    public abstract class AProjectile_MB : MonoBehaviour, IPoolable<AProjectile_MB>
     {
         protected abstract Vector3 AppliedVelocity { get; }
         protected abstract LayerMask HitableLayers { get; }
 
-        private void Update()
+        public event Action<AProjectile_MB> OnObjectDisabled;
+
+        protected virtual void Update()
         {
             // Calculate next position
             Vector3 nextPosition = transform.position + AppliedVelocity * Time.deltaTime;
@@ -22,11 +27,12 @@ namespace ProjectileSystem
             {
                 transform.position = nextPosition;
             }
-
-            OnUpdate();
         }
 
-        protected abstract void OnUpdate();
+        private void OnDisable()
+        {
+            OnObjectDisabled?.Invoke(this);
+        }
 
         protected abstract void OnHit(RaycastHit hit);
     }

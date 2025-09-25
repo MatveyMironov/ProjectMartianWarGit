@@ -1,4 +1,5 @@
 using PositionProvider;
+using ProjectileSystem.ProjectilePool;
 using UnityEngine;
 using WeaponSystem.WeaponMechanism;
 using WeaponSystem.WeaponMechanism.WeaponMechanismFactory;
@@ -24,9 +25,9 @@ namespace WeaponSystem.WeaponData.WeaponDataFactory
         [SerializeField] private Vector3 leftHandRigTargetPosition;
         [SerializeField] private Vector3 leftHandRigTargetRotationEuler;
 
-        public WeaponData CreateWeaponData(Transform muzzle, APositionProvider_MB aimPositionProvider, Transform weaponRoot)
+        public WeaponData CreateWeaponData(ProjectilePool_MB projectilePool, Transform muzzle, APositionProvider_MB aimPositionProvider, Transform weaponRoot)
         {
-            IWeaponMechanism weaponMechanism = weaponMechanismFactory.CreateWeaponMechanism(muzzle, aimPositionProvider);
+            IWeaponMechanism weaponMechanism = weaponMechanismFactory.CreateWeaponMechanism(projectilePool, muzzle, aimPositionProvider);
             GameObject weaponView = Instantiate(weaponViewPrefab, weaponRoot);
             return new WeaponData(weaponMechanism, weaponAnimatorOverrideController, weaponView, muzzlePosition, leftHandRigTargetPosition, leftHandRigTargetRotationEuler);
         }

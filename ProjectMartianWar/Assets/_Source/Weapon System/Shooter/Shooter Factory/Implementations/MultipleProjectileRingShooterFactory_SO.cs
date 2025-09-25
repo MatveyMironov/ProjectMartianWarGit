@@ -1,4 +1,5 @@
-﻿using UnityEngine;
+﻿using ProjectileSystem.ProjectilePool;
+using UnityEngine;
 using WeaponSystem.Shooter.Implementations;
 
 namespace WeaponSystem.Shooter.ShooterFactory.Implementations
@@ -9,9 +10,9 @@ namespace WeaponSystem.Shooter.ShooterFactory.Implementations
         [SerializeField] private GameObject projectilePrefab;
         [SerializeField] private MultipleProjectileRingShooter.RingConfiguration ringConfiguration;
 
-        public override IShooter CreateShooter()
+        public override IShooter CreateShooter(ProjectilePool_MB projectilePool)
         {
-            return new MultipleProjectileRingShooter(projectilePrefab, ringConfiguration);
+            return new MultipleProjectileRingShooter(projectilePool, ringConfiguration);
         }
     }
 }

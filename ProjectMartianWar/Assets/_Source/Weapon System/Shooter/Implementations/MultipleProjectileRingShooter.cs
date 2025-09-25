@@ -1,16 +1,17 @@
-﻿using System;
+﻿using ProjectileSystem.ProjectilePool;
+using System;
 using UnityEngine;
 
 namespace WeaponSystem.Shooter.Implementations
 {
     public class MultipleProjectileRingShooter : IShooter
     {
-        private readonly GameObject _projectilePrefab;
+        private readonly ProjectilePool_MB _projectilePool;
         private readonly RingConfiguration _ringConfiguration;
 
-        public MultipleProjectileRingShooter(GameObject projectilePrefab, RingConfiguration ringConfiguration)
+        public MultipleProjectileRingShooter(ProjectilePool_MB projectilePool, RingConfiguration ringConfiguration)
         {
-            _projectilePrefab = projectilePrefab != null ? projectilePrefab : throw new ArgumentNullException(nameof(projectilePrefab));
+            _projectilePool = projectilePool != null ? projectilePool : throw new ArgumentNullException(nameof(projectilePool));
             _ringConfiguration = ringConfiguration ?? throw new ArgumentNullException(nameof(ringConfiguration));
         }
 
@@ -26,7 +27,11 @@ namespace WeaponSystem.Shooter.Implementations
                 float shotAngleY = Mathf.Sin(shotRotationAngleRad) * _ringConfiguration.ScatterAngle;
                 Vector3 shotRotationEuler = muzzleRotationEuler + new Vector3(shotAngleX, shotAngleY, 0.0f);
                 Quaternion shotRotation = Quaternion.Euler(shotRotationEuler);
-                UnityEngine.Object.Instantiate(_projectilePrefab, muzzlePosition, shotRotation);
+                if (_projectilePool.TryGetObject(out var projectile))
+                {
+                    projectile.transform.SetPositionAndRotation(muzzlePosition, shotRotation);
+                    projectile.gameObject.SetActive(true);
+                }
             }
         }
 
