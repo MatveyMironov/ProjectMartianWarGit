@@ -1,5 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
 using WeaponSystem.WeaponEquiper;
 
 namespace WeaponSystem.WeaponSelector
@@ -8,12 +7,12 @@ namespace WeaponSystem.WeaponSelector
     {
         private readonly IWeaponEquiper _weaponEquiper;
 
-        private readonly WeaponData.WeaponData[] _weapons;
+        private readonly Weapon.Weapon[] _weapons;
 
         public WeaponSelector(IWeaponEquiper weaponEquiper, int weaponSlots)
         {
             _weaponEquiper = weaponEquiper ?? throw new ArgumentNullException(nameof(weaponEquiper));
-            _weapons = new WeaponData.WeaponData[weaponSlots];
+            _weapons = new Weapon.Weapon[weaponSlots];
         }
 
         public int SelectedWeaponSlot { get; private set; } = -1;
@@ -34,7 +33,7 @@ namespace WeaponSystem.WeaponSelector
             _weaponEquiper.EquipWeapon(_weapons[SelectedWeaponSlot]);
         }
 
-        public void SetWeaponToSlot(WeaponData.WeaponData weaponData, int slot)
+        public void SetWeaponToSlot(Weapon.Weapon weaponData, int slot)
         {
             if (slot < 0 || slot >= _weapons.Length)
                 return;

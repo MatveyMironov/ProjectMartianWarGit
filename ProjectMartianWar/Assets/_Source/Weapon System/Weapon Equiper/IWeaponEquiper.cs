@@ -2,6 +2,6 @@
 {
     public interface IWeaponEquiper
     {
-        public void EquipWeapon(WeaponData.WeaponData weapon);
+        public void EquipWeapon(Weapon.Weapon weapon);
     }
 }

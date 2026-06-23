@@ -1,6 +1,6 @@
 using AimController;
-using AimPositionProvider;
 using HierarchicalStateMachine;
+using PositionProvider.Implementations.Aim;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using WeaponSystem.WeaponController;
@@ -62,11 +62,11 @@ namespace PlayerController
 
         [Header("Aiming")]
         [SerializeField] private AAimController_MB aimController;
-        [SerializeField] private AimPositionProvider_MB aimPositionProvider;
+        [SerializeField] private AimPositionProviderMB aimPositionProvider;
         [SerializeField] private float aimRotationSpeed;
 
         public AAimController_MB AimController { get => aimController; }
-        public AimPositionProvider_MB AimPositionProvider { get => aimPositionProvider; }
+        public AimPositionProviderMB AimPositionProvider { get => aimPositionProvider; }
         public float AimRotationSpeed { get => aimRotationSpeed; }
 
         [Header("Aiming Animation")]

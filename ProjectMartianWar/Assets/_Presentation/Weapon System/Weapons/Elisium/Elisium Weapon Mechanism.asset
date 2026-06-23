@@ -1,0 +1,54 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ef709de9abb7a2f4db45eaa8333ac694, type: 3}
+  m_Name: Elisium Weapon Mechanism
+  m_EditorClassIdentifier: 
+  feederFactory: {fileID: 11400000, guid: a20d5c563848f414e869a28509d74b90, type: 2}
+  receiverFactory: {fileID: 11400000, guid: 9972ed7b95e933a49bb505148c758140, type: 2}
+  projectilePool: {fileID: 11400000, guid: 389e89e9e774b4c4881a89ade4e6524d, type: 2}
+  projectileSpeed: 50
+  projectileHitableLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  projectileDeathDelay: 1
+  trailRendererConfiguration:
+    IsTrailRendererEnabled: 1
+    WidthCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.09926605
+        inSlope: -0.000011444092
+        outSlope: -0.000011444092
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 1
+        value: 0.09925461
+        inSlope: -0.000011444092
+        outSlope: -0.000011444092
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    FadingTime: 0.1
+    Material: {fileID: 2100000, guid: 86d54d96aa1cd6747864ea80831b87b2, type: 2}
+  projectileStopDelay: 5
+  explosionOffset: 4
+  damagePoints: 40
+  explosion: {fileID: 11400000, guid: d7e661576e5dcec4989edc74c4b01112, type: 2}

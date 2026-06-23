@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 61f1ec56b3f194a4297581409785e7bc, type: 3}
+  m_Name: Sequencer Shooter
+  m_EditorClassIdentifier: 
+  shooterFactories:
+  - {fileID: 11400000, guid: fd5aeb1fa9f915e4d85c341c354dd068, type: 2}
+  - {fileID: 11400000, guid: fd5aeb1fa9f915e4d85c341c354dd068, type: 2}
+  - {fileID: 11400000, guid: fd5aeb1fa9f915e4d85c341c354dd068, type: 2}
+  - {fileID: 11400000, guid: fd5aeb1fa9f915e4d85c341c354dd068, type: 2}
+  - {fileID: 11400000, guid: fd5aeb1fa9f915e4d85c341c354dd068, type: 2}
+  bodyPrefab: {fileID: 8662300436699654027, guid: f0f550ad63a5cf341b52ed7cb85756bc, type: 3}

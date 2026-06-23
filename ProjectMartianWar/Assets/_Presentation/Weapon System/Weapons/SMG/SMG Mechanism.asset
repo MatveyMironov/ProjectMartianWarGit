@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c318d810d41c9864ea8d37c10236dd1f, type: 3}
+  m_Name: SMG Mechanism
+  m_EditorClassIdentifier: 
+  shooterFactory: {fileID: 11400000, guid: 698c4aa2827c0bf4394df9a65c182e1a, type: 2}
+  feederFactory: {fileID: 11400000, guid: a20d5c563848f414e869a28509d74b90, type: 2}
+  receiverFactory: {fileID: 11400000, guid: 9972ed7b95e933a49bb505148c758140, type: 2}

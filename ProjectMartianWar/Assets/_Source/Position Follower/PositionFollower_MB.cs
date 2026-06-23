@@ -5,7 +5,7 @@ namespace PositionFollower
 {
     public class PositionFollower_MB : MonoBehaviour
     {
-        [SerializeField] private APositionProvider_MB positionProvider;
+        [SerializeField] private APositionProviderMB positionProvider;
 
         private void Start()
         {

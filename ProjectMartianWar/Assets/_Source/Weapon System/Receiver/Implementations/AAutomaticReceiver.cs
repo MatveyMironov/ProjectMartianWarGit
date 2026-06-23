@@ -23,18 +23,13 @@ namespace WeaponSystem.Receiver.Implementations
         private bool _isCharged;
         private bool _isRecharging;
         private float _chargingTimer;
-        Vector3 _muzzlePosition;
-        Quaternion _muzzleRotation;
 
         private float ShotDelay { get => 60.0f / _rateOfFire; }
 
         protected abstract bool IsDischargingAutomatically { get; }
 
-        public void FunctioningTick(Vector3 muzzlePosition, Quaternion muzzleRotation)
+        public void FunctioningTick()
         {
-            _muzzlePosition = muzzlePosition;
-            _muzzleRotation = muzzleRotation;
-
             if (_isDischarging)
                 if (_isCharged)
                     Discharge();
@@ -76,7 +71,7 @@ namespace WeaponSystem.Receiver.Implementations
 
         private void Discharge()
         {
-            _shooter.Shoot(_muzzlePosition, _muzzleRotation);
+            _shooter.Shoot();
 
             _isCharged = false;
             _isDischarging = IsDischargingAutomatically;
