@@ -1,0 +1,17 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c318d810d41c9864ea8d37c10236dd1f, type: 3}
+  m_Name: Elisium Weapon Mechanism
+  m_EditorClassIdentifier: 
+  shooterFactory: {fileID: 11400000, guid: 7ab461e0e27deb247905a95c84d7671b, type: 2}
+  feederFactory: {fileID: 11400000, guid: c3e91fc126269b34f9d5bfe45b244d49, type: 2}
+  receiverFactory: {fileID: 11400000, guid: 378732c985038e2449a4e4e09b6b91ea, type: 2}

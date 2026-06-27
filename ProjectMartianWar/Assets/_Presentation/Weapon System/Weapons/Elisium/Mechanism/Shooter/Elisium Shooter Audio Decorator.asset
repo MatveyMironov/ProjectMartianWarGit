@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c67770507bcc6f74ba164056554603d4, type: 3}
+  m_Name: Elisium Shooter Audio Decorator
+  m_EditorClassIdentifier: 
+  actualShooterFactory: {fileID: 11400000, guid: 14ad3e8c00655cc47a17df4c6f0b100b, type: 2}
+  sourcePrefab: {fileID: 8377639982277878921, guid: f5385b2ac3e946141bd6aeac086c2dea, type: 3}
+  clips:
+  - {fileID: 8300000, guid: fecc3e7a0166a104cb810435f6fdf37b, type: 3}
+  - {fileID: 8300000, guid: 5802cc242c56cfa47a4b9ac4bb747662, type: 3}
+  - {fileID: 8300000, guid: 8af9b84117aab4a48ba134e04951246a, type: 3}

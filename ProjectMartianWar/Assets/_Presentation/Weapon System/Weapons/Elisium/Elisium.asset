@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bddfd98cbc9b74547835176e201cef02, type: 3}
   m_Name: Elisium
   m_EditorClassIdentifier: 
-  weaponMechanismFactory: {fileID: 11400000, guid: 97ad07990f2cecb4cb6c2a66bbbdce27, type: 2}
+  weaponMechanismFactory: {fileID: 11400000, guid: a3d58abf9c1316248a19f7a7a81ae7dd, type: 2}
   weaponAnimatorOverrideController: {fileID: 22100000, guid: 26c776a1e4fbc9542ae2544d542e6cf4, type: 2}
-  weaponViewPrefab: {fileID: 2741844253165836794, guid: 930dfa56a2dac4049895f544836fbe61, type: 3}
+  weaponViewPrefab: {fileID: 2741844253165836794, guid: 8c17f8cefc0b86741a8c3e31ff0f600d, type: 3}
   muzzlePosition: {x: 0, y: 0, z: 0}
-  leftHandRigTargetPosition: {x: 0, y: 0, z: 0}
-  leftHandRigTargetRotationEuler: {x: 0, y: 0, z: 0}
+  leftHandTargetPosition: {x: 0, y: 0, z: 0}
+  leftHandTargetRotation: {x: 0, y: 0, z: 0}

@@ -1,5 +1,3 @@
-using PositionProvider;
-using PositionProvider.Implementations.Offset;
 using UnityEngine;
 
 namespace WeaponSystem.Shooter.Implementations.Sequence
@@ -10,13 +8,13 @@ namespace WeaponSystem.Shooter.Implementations.Sequence
         [SerializeField] private AShooterFactorySO[] shooterFactories = new AShooterFactorySO[0];
         [SerializeField] private MultipleMuzzlesShooterBodyMB bodyPrefab;
 
-        public override IShooter CreateShooter(Transform weaponObjectParent, IPositionProvider aimPositionProvider)
+        public override IShooter CreateShooter(Transform weaponObjectParent)
         {
             MultipleMuzzlesShooterBodyMB body = Instantiate(bodyPrefab, weaponObjectParent);
-            IShooter[] shooters = CreateBarrageShooters(body, aimPositionProvider);
+            IShooter[] shooters = CreateBarrageShooters(body);
             return new SequenceShooter(shooters);
 
-            IShooter[] CreateBarrageShooters(MultipleMuzzlesShooterBodyMB muzzleBlock, IPositionProvider aimPositionProvider)
+            IShooter[] CreateBarrageShooters(MultipleMuzzlesShooterBodyMB muzzleBlock)
             {
                 int shootersCount = shooterFactories.Length;
                 IShooter[] shooters = new IShooter[shootersCount];
@@ -31,11 +29,7 @@ namespace WeaponSystem.Shooter.Implementations.Sequence
                         currentMuzzleIndex = 0;
                     }
                     Transform muzzle = muzzleBlock.Muzzles[currentMuzzleIndex];
-
-                    Vector3 aimOffset = muzzle.localPosition;
-                    OffsetPositionProvider offsetPositionProvider = new(aimPositionProvider, aimOffset);
-
-                    shooters[i] = shooterFactories[i].CreateShooter(muzzle, offsetPositionProvider);
+                    shooters[i] = shooterFactories[i].CreateShooter(muzzle);
                 }
 
                 return shooters;

@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b89c46593632ec54aa6999003a78071c, type: 3}
   m_Name: SAS Receiver
   m_EditorClassIdentifier: 
-  rateOfFire: 600
+  rateOfFire: 100

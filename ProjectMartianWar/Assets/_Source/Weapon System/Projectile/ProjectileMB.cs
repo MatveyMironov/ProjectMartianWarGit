@@ -2,22 +2,23 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-namespace WeaponSystem
+namespace WeaponSystem.Projectile
 {
     public class ProjectileMB : MonoBehaviour
     {
         [SerializeField] private TrailRenderer trailRenderer;
 
-        private float _speed;
-        private int _hitableLayers;
-        private float _deathDelay;
-        private HitData _hitData;
-        private float _stopDelay;
+        public float Speed { get; private set; }
+        public int HitableLayers { get; private set; }
+        public float DeathDelay { get; private set; }
+        public HitData HitData { get; private set; }
+        public float StopDelay { get; private set; }
+
+
 
         public event Action OnDeath;
 
         private bool _isActive;
-
         private Coroutine _stoppingAfterDelay;
 
         private void Awake()
@@ -29,49 +30,52 @@ namespace WeaponSystem
         {
             if (!_isActive) { return; }
 
-            float distance = _speed * Time.deltaTime;
+            float distance = Speed * Time.deltaTime;
 
             if (TryHit(transform.position,
                        transform.forward,
                        distance,
-                       _hitableLayers,
-                       _hitData,
+                       HitableLayers,
+                       HitData,
                        out Vector3 hitPosition,
                        out Vector3 hitNormal))
             {
                 transform.position = hitPosition;
-                KillProjectile();
+                Stop();
             }
 
             transform.position = hitPosition;
 
-            bool TryHit(Vector3 shotPosition,
-                        Vector3 shotDirection,
-                        float shotDistance,
-                        int hitableLayers,
-                        HitData hitData,
-                        out Vector3 hitPosition,
-                        out Vector3 hitNormal)
+            static bool TryHit(Vector3 shotPosition,
+                               Vector3 shotDirection,
+                               float shotDistance,
+                               int hitableLayers,
+                               HitData hitData,
+                               out Vector3 hitPosition,
+                               out Vector3 hitNormal)
             {
-                return RaycastHitter.TryHit(shotPosition, shotDirection, shotDistance, hitableLayers, hitData, out hitPosition, out hitNormal);
+                return RaycastHitter.TryHit(shotPosition,
+                                            shotDirection,
+                                            shotDistance,
+                                            hitableLayers,
+                                            hitData,
+                                            out hitPosition,
+                                            out hitNormal);
             }
         }
 
-        public void Setup(float speed,
-                          int hitableLayers,
-                          float deathDelay,
-                          HitData hitData,
-                          TrailRendererConfiguration trailRendererConfiguration,
-                          float stopDelay)
+        public void Configure(ProjectileConfiguration configuration)
         {
-            _speed = speed;
-            _hitableLayers = hitableLayers;
-            _deathDelay = deathDelay;
-            _hitData = hitData;
-            ConfigureTrailRenderer(trailRendererConfiguration);
-            _stopDelay = stopDelay;
+            Speed = configuration.speed;
+            HitableLayers = configuration.hitableLayers;
+            DeathDelay = configuration.deathDelay;
+            HitData = configuration.hitData;
+            StopDelay = configuration.stopDelay;
+            ConfigureTrailRenderer(configuration.trailRendererConfiguration);
+
             gameObject.SetActive(true);
             _isActive = true;
+
             _stoppingAfterDelay = StartCoroutine(StoppingAfterDelay());
 
             void ConfigureTrailRenderer(TrailRendererConfiguration configuration)
@@ -83,13 +87,13 @@ namespace WeaponSystem
                 }
 
                 trailRenderer.enabled = true;
-                trailRenderer.widthCurve = trailRendererConfiguration.WidthCurve;
-                trailRenderer.time = trailRendererConfiguration.FadingTime;
-                trailRenderer.material = trailRendererConfiguration.Material;
+                trailRenderer.widthCurve = configuration.WidthCurve;
+                trailRenderer.time = configuration.FadingTime;
+                trailRenderer.material = configuration.Material;
             }
         }
 
-        private void KillProjectile()
+        public void Stop()
         {
             StopCoroutine(_stoppingAfterDelay);
             StartCoroutine(DyingAfterDelay());
@@ -98,15 +102,15 @@ namespace WeaponSystem
         private IEnumerator DyingAfterDelay()
         {
             _isActive = false;
-            yield return new WaitForSeconds(_deathDelay);
+            yield return new WaitForSeconds(DeathDelay);
             gameObject.SetActive(false);
             OnDeath?.Invoke();
         }
 
         private IEnumerator StoppingAfterDelay()
         {
-            yield return new WaitForSeconds(_stopDelay);
-            KillProjectile();
+            yield return new WaitForSeconds(StopDelay);
+            Stop();
         }
     }
 
@@ -117,5 +121,31 @@ namespace WeaponSystem
         public AnimationCurve WidthCurve;
         public float FadingTime;
         public Material Material;
+    }
+
+    [Serializable]
+    public struct ProjectileConfiguration
+    {
+        public float speed;
+        public int hitableLayers;
+        public float deathDelay;
+        public HitData hitData;
+        public float stopDelay;
+        public TrailRendererConfiguration trailRendererConfiguration;
+
+        public ProjectileConfiguration(float speed,
+                                       int hitableLayers,
+                                       float deathDelay,
+                                       HitData hitData,
+                                       float stopDelay,
+                                       TrailRendererConfiguration trailRendererConfiguration)
+        {
+            this.speed = speed;
+            this.hitableLayers = hitableLayers;
+            this.deathDelay = deathDelay;
+            this.hitData = hitData;
+            this.stopDelay = stopDelay;
+            this.trailRendererConfiguration = trailRendererConfiguration;
+        }
     }
 }

@@ -1,4 +1,6 @@
-﻿namespace WeaponSystem
+﻿using WeaponSystem.Projectile;
+
+namespace WeaponSystem
 {
     public interface IProjectilePool
     {

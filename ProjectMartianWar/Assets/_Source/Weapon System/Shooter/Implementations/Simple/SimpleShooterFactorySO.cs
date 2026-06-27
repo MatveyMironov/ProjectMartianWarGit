@@ -1,4 +1,3 @@
-using PositionProvider;
 using UnityEngine;
 using WeaponSystem.Shot;
 
@@ -9,9 +8,9 @@ namespace WeaponSystem.Shooter.Implementations.Simple
     {
         [SerializeField] private AShotSO shot;
 
-        public override IShooter CreateShooter(Transform muzzle, IPositionProvider aimPositionProvider)
+        public override IShooter CreateShooter(Transform muzzle)
         {
-            return new SimpleShooter(shot, muzzle, aimPositionProvider);
+            return new SimpleShooter(shot, muzzle);
         }
     }
 }

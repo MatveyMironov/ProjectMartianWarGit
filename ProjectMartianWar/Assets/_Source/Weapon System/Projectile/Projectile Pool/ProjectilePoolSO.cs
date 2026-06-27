@@ -1,8 +1,9 @@
 ﻿using UnityEngine;
+using WeaponSystem.Projectile;
 
 namespace WeaponSystem
 {
-    [CreateAssetMenu(fileName = "New Projectile Pool", menuName = "Weapon System/Projectile Pool")]
+    [CreateAssetMenu(fileName = "New Projectile Pool", menuName = "Weapon System/Projectile/Pool")]
     public class ProjectilePoolSO : ScriptableObject, IProjectilePool
     {
         [SerializeField] private ProjectileMB projectilePrefab;
@@ -18,7 +19,10 @@ namespace WeaponSystem
                 {
                     GameObject projectilesParent = new("Projectiles");
                     DontDestroyOnLoad(projectilesParent);
-                    _projectilePool = new(projectilePrefab, projectilesParent.transform, initialSize, increaseSize);
+                    _projectilePool = new(projectilePrefab,
+                                          projectilesParent.transform,
+                                          initialSize,
+                                          increaseSize);
                 }
 
                 return _projectilePool;

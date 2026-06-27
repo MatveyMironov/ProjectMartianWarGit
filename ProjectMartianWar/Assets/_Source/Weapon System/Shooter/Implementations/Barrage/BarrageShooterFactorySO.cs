@@ -10,13 +10,13 @@ namespace WeaponSystem.Shooter.Implementations.Barrage
         [SerializeField] private float barrageShotDelay;
         [SerializeField] private MultipleMuzzlesShooterBodyMB bodyPrefab;
 
-        public override IShooter CreateShooter(Transform weaponObjectParent, IPositionProvider aimPositionProvider)
+        public override IShooter CreateShooter(Transform weaponObjectParent)
         {
             MultipleMuzzlesShooterBodyMB body = Instantiate(bodyPrefab, weaponObjectParent);
-            IShooter[] shooters = CreateBarrageShooters(body, aimPositionProvider);
+            IShooter[] shooters = CreateBarrageShooters(body);
             return new BarrageShooter(shooters, barrageShotDelay, body);
 
-            IShooter[] CreateBarrageShooters(MultipleMuzzlesShooterBodyMB body, IPositionProvider aimPositionProvider)
+            IShooter[] CreateBarrageShooters(MultipleMuzzlesShooterBodyMB body)
             {
                 int shootersCount = shooterFactories.Length;
                 IShooter[] shooters = new IShooter[shootersCount];
@@ -33,7 +33,7 @@ namespace WeaponSystem.Shooter.Implementations.Barrage
                         currentMuzzleIndex = 0;
                     }
 
-                    shooters[i] = shooterFactories[i].CreateShooter(muzzle, aimPositionProvider);
+                    shooters[i] = shooterFactories[i].CreateShooter(muzzle);
                 }
 
                 return shooters;

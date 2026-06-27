@@ -1,3 +1,5 @@
+using WeaponSystem.Projectile;
+
 namespace WeaponSystem
 {
     public class PoolProjectileSpawner : IProjectileSpawner

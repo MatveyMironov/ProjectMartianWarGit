@@ -12,6 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c318d810d41c9864ea8d37c10236dd1f, type: 3}
   m_Name: Sequencer Weapon Mechanism
   m_EditorClassIdentifier: 
-  shooterFactory: {fileID: 11400000, guid: 76644b90c6fa95a4cbe8d564509074e0, type: 2}
+  shooterFactory: {fileID: 11400000, guid: 108cbae2e14f1304799dc90974a7cb5d, type: 2}
   feederFactory: {fileID: 11400000, guid: 9e4ecc161d6d7cc4c97b10290bc892b7, type: 2}
   receiverFactory: {fileID: 11400000, guid: 552e52a44781f46419753c73114efec8, type: 2}
