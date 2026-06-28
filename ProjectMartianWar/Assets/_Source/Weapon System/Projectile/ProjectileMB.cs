@@ -8,13 +8,13 @@ namespace WeaponSystem.Projectile
     {
         [SerializeField] private TrailRenderer trailRenderer;
 
+        #region Configuration
         public float Speed { get; private set; }
         public int HitableLayers { get; private set; }
         public float DeathDelay { get; private set; }
         public HitData HitData { get; private set; }
         public float StopDelay { get; private set; }
-
-
+        #endregion
 
         public event Action OnDeath;
 

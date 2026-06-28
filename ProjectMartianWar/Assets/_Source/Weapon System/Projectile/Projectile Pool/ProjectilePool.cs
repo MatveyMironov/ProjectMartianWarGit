@@ -11,7 +11,10 @@ namespace WeaponSystem
 
         private readonly int _increaseSize;
 
-        public ProjectilePool(ProjectileMB projectilePrefab, Transform projectilesParent, int initialSize, int increaseSize)
+        public ProjectilePool(ProjectileMB projectilePrefab,
+                              Transform projectilesParent,
+                              int initialSize,
+                              int increaseSize)
         {
             _projectilePrefab = projectilePrefab != null ? projectilePrefab : throw new System.ArgumentNullException(nameof(projectilePrefab));
             _projectilesParent = projectilesParent != null ? projectilesParent : throw new System.ArgumentNullException(nameof(projectilesParent));
