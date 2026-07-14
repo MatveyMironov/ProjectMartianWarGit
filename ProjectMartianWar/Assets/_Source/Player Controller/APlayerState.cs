@@ -5,9 +5,9 @@ namespace PlayerController
 {
     public abstract class APlayerState : IState
     {
-        protected PlayerController_MB Context;
+        protected HumanoidBodyControllerMB Context;
 
-        protected APlayerState(PlayerController_MB context)
+        protected APlayerState(HumanoidBodyControllerMB context)
         {
             Context = context != null ? context : throw new ArgumentNullException(nameof(context));
         }

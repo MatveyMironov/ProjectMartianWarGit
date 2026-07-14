@@ -21,23 +21,22 @@ namespace WeaponSystem.Projectile
                 if (_instance == null)
                 {
                     PoolProjectileSpawner projectileSpawner = new(projectilePool);
-                    _instance = new ProjectileLauncher(
-                        projectileSpawner,
-                        projectileSpeed,
-                        projectileHitableLayers,
-                        projectileDeathDelay,
-                        trailRendererConfiguration,
-                        damagePoints,
-                        projectileStopDelay);
+                    _instance = new ProjectileLauncher(projectileSpawner,
+                                                       projectileSpeed,
+                                                       projectileHitableLayers,
+                                                       projectileDeathDelay,
+                                                       trailRendererConfiguration,
+                                                       damagePoints,
+                                                       projectileStopDelay);
                 }
 
                 return _instance;
             }
         }
 
-        public ProjectileMB Launch(Vector3 launchPosition, Vector3 launchDirection)
+        public bool TryLaunchProjectile(Vector3 launchPosition, Vector3 launchDirection, out ProjectileMB projectile)
         {
-            return Instance.Launch(launchPosition, launchDirection);
+            return Instance.TryLaunchProjectile(launchPosition, launchDirection, out projectile);
         }
     }
 }

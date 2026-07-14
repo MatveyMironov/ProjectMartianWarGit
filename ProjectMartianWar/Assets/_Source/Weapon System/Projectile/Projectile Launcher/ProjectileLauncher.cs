@@ -31,19 +31,23 @@ namespace WeaponSystem.Projectile
             _projectileHitData = new() { damagePoints = damagePoints };
         }
 
-        public ProjectileMB Launch(Vector3 launchPosition, Vector3 launchDirection)
+        public bool TryLaunchProjectile(Vector3 launchPosition, Vector3 launchDirection, out ProjectileMB projectile)
         {
-            ProjectileMB projectile = _projectileSpawner.SpawnProjectile();
-            projectile.transform.position = launchPosition;
-            projectile.transform.forward = launchDirection;
-            ProjectileConfiguration configuration = new(_projectileSpeed,
-                                                        _projectileHitableLayers,
-                                                        _projectileDeathDelay,
-                                                        _projectileHitData,
-                                                        _projectileStopDelay,
-                                                        _trailRendererConfiguration);
-            projectile.Configure(configuration);
-            return projectile;
+            if (_projectileSpawner.TrySpawnProjectile(out projectile))
+            {
+                projectile.transform.position = launchPosition;
+                projectile.transform.forward = launchDirection;
+                ProjectileConfiguration configuration = new(_projectileSpeed,
+                                                            _projectileHitableLayers,
+                                                            _projectileDeathDelay,
+                                                            _projectileHitData,
+                                                            _projectileStopDelay,
+                                                            _trailRendererConfiguration);
+                projectile.Configure(configuration);
+                return true;
+            }
+
+            return false;
         }
     }
 }

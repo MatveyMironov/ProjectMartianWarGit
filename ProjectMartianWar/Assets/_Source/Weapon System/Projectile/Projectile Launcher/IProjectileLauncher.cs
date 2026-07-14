@@ -4,6 +4,6 @@ namespace WeaponSystem.Projectile
 {
     public interface IProjectileLauncher
     {
-        ProjectileMB Launch(Vector3 launchPosition, Vector3 launchDirection);
+        bool TryLaunchProjectile(Vector3 launchPosition, Vector3 launchDirection, out ProjectileMB projectile);
     }
 }

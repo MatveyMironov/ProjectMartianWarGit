@@ -1,3 +1,4 @@
+using PlayerController;
 using UnityEngine;
 using WeaponSystem.WeaponController;
 
@@ -6,20 +7,26 @@ namespace ReloadingAnimation
     public class ReloadingAnimationEventListener_MB : MonoBehaviour
     {
         [SerializeField] private WeaponController_MB weaponController;
+        [SerializeField] private HumanoidBodyControllerMB humanoidBodyController;
 
-        private void OnStartReload(AnimationEvent animationEvent)
+        public void OnStartReload(AnimationEvent animationEvent)
         {
             weaponController.StartReload();
         }
 
-        private void OnFinishReload(AnimationEvent animationEvent)
+        public void OnFinishReload(AnimationEvent animationEvent)
         {
             weaponController.FinishReload();
         }
 
-        private void OnCharge(AnimationEvent animationEvent)
+        public void OnCharge(AnimationEvent animationEvent)
         {
             weaponController.Charge();
+        }
+
+        public void OnReloadingFinished(AnimationEvent animationEvent)
+        {
+            humanoidBodyController.IsReloadingFinished = true;
         }
     }
 }

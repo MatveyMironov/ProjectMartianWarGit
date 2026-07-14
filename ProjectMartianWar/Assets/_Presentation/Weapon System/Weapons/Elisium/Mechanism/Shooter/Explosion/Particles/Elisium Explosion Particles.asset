@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 34146ae0467025a46b1f529776da45d9, type: 3}
+  m_Name: Elisium Explosion Particles
+  m_EditorClassIdentifier: 
+  spawnedObjectPrefab: {fileID: 1336466556580112634, guid: 2fa31f7121b31ef4fa932a7a7c95c2ae, type: 3}

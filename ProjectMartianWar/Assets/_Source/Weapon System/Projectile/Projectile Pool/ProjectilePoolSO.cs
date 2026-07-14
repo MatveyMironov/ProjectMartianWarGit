@@ -8,10 +8,11 @@ namespace WeaponSystem
     {
         [SerializeField] private ProjectileMB projectilePrefab;
         [SerializeField] private int initialSize;
-        [SerializeField] private int increaseSize;
+        [SerializeField] private int extensionSize;
+        [SerializeField] private int maxSize;
 
-        private ProjectilePool _projectilePool;
-        private ProjectilePool ProjectilePool
+        private IProjectilePool _projectilePool;
+        private IProjectilePool ProjectilePool
         {
             get
             {
@@ -19,24 +20,20 @@ namespace WeaponSystem
                 {
                     GameObject projectilesParent = new("Projectiles");
                     DontDestroyOnLoad(projectilesParent);
-                    _projectilePool = new(projectilePrefab,
-                                          projectilesParent.transform,
-                                          initialSize,
-                                          increaseSize);
+                    _projectilePool = new ProjectilePool(projectilePrefab,
+                                                         projectilesParent.transform,
+                                                         initialSize,
+                                                         extensionSize,
+                                                         maxSize);
                 }
 
                 return _projectilePool;
             }
         }
 
-        public ProjectileMB GetProjectile()
+        public bool TryGetObject(out ProjectileMB projectile)
         {
-            return ProjectilePool.GetProjectile();
-        }
-
-        public void ReleaseProjectile(ProjectileMB projectile)
-        {
-            ProjectilePool.ReleaseProjectile(projectile);
+            return ProjectilePool.TryGetObject(out projectile);
         }
     }
 }

@@ -1,60 +1,29 @@
-using System.Collections.Generic;
+using ObjectPoolSystem;
 using UnityEngine;
 using WeaponSystem.Projectile;
 
 namespace WeaponSystem
 {
-    public class ProjectilePool : IProjectilePool
+    public class ProjectilePool : AGenericPool<ProjectileMB>, IProjectilePool
     {
         private readonly ProjectileMB _projectilePrefab;
-        private readonly Transform _projectilesParent;
-
-        private readonly int _increaseSize;
+        private readonly Transform _projectilesRoot;
 
         public ProjectilePool(ProjectileMB projectilePrefab,
                               Transform projectilesParent,
                               int initialSize,
-                              int increaseSize)
+                              int extensionSize,
+                              int maxSize) : base(initialSize, extensionSize, maxSize)
         {
             _projectilePrefab = projectilePrefab != null ? projectilePrefab : throw new System.ArgumentNullException(nameof(projectilePrefab));
-            _projectilesParent = projectilesParent != null ? projectilesParent : throw new System.ArgumentNullException(nameof(projectilesParent));
-            _increaseSize = increaseSize;
+            _projectilesRoot = projectilesParent != null ? projectilesParent : throw new System.ArgumentNullException(nameof(projectilesParent));
 
-            IncreasePool(initialSize);
+            Initialize();
         }
 
-        private readonly Queue<ProjectileMB> _availableProjectiles = new();
-
-        public ProjectileMB GetProjectile()
+        protected override ProjectileMB CreateObject()
         {
-            if (!_availableProjectiles.TryDequeue(out ProjectileMB projectile))
-            {
-                IncreasePool(_increaseSize);
-                projectile = _availableProjectiles.Dequeue();
-            }
-
-            projectile.OnDeath += ReleaseThisProjectile;
-            return projectile;
-
-            void ReleaseThisProjectile()
-            {
-                projectile.OnDeath -= ReleaseThisProjectile;
-                ReleaseProjectile(projectile);
-            }
-        }
-
-        public void ReleaseProjectile(ProjectileMB projectile)
-        {
-            _availableProjectiles.Enqueue(projectile);
-        }
-
-        private void IncreasePool(int size)
-        {
-            for (int i = 0; i < size; i++)
-            {
-                ProjectileMB projectile = Object.Instantiate(_projectilePrefab, _projectilesParent);
-                _availableProjectiles.Enqueue(projectile);
-            }
+            return Object.Instantiate(_projectilePrefab, _projectilesRoot);
         }
     }
 }

@@ -1,21 +1,34 @@
 ﻿using UnityEngine;
+using WeaponSystem.WeaponController;
 
 namespace PlayerController
 {
     public class PlayerReloadingState : APlayerState
     {
-        public PlayerReloadingState(PlayerController_MB context) : base(context)
+        public PlayerReloadingState(HumanoidBodyControllerMB context) : base(context)
         {
         }
+
+        private WeaponController_MB WeaponController => Context.WeaponController;
+
+        private Animator Animator => Context.Animator;
+        private int AnimatorReloadingHash => Context.AnimatorReloadingHash;
+
+        private float AimRigTargetWeight { get => Context.AimRigTargetWeight; set => Context.AimRigTargetWeight = value; }
+
+        private bool IsLeftHandGripping { get => Context.IsLeftHandGripping; set => Context.IsLeftHandGripping = value; }
+
+        public bool IsReloadingFinished { get => Context.IsReloadingFinished; private set => Context.IsReloadingFinished = value; }
 
         public override void Enter()
         {
             //Debug.Log("Reloading");
-            Context.Animator.SetBool(Context.AnimatorReloadingHash, true);
-            Context.AimRigTargetWeight = 0.0f;
-            Context.IsReloadingFinished = false;
-            Context.IsLeftHandGripping = false;
+            Animator.SetBool(AnimatorReloadingHash, true);
+            AimRigTargetWeight = 0.0f;
+            IsReloadingFinished = false;
+            IsLeftHandGripping = false;
         }
+
 
         public override void Update()
         {
@@ -24,19 +37,15 @@ namespace PlayerController
 
         public override void Exit()
         {
-            Context.Animator.SetBool(Context.AnimatorReloadingHash, false);
-            Context.AimRigTargetWeight = 1.0f;
-            Context.IsLeftHandGripping = true;
-        }
-
-        public bool IsReloadingFinished()
-        {
-            return Context.IsReloadingFinished;
+            Animator.SetBool(AnimatorReloadingHash, false);
+            AimRigTargetWeight = 1.0f;
+            IsLeftHandGripping = true;
         }
 
         public bool CanReload()
         {
-            return Context.WeaponController.ControledWeaponMechanism != null;
+            return WeaponController.ControledWeaponMechanism != null;
         }
+
     }
 }

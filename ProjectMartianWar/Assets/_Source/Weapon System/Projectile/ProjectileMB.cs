@@ -1,10 +1,11 @@
+using ObjectPoolSystem;
 using System;
 using System.Collections;
 using UnityEngine;
 
 namespace WeaponSystem.Projectile
 {
-    public class ProjectileMB : MonoBehaviour
+    public class ProjectileMB : MonoBehaviour, IPoolable<ProjectileMB>
     {
         [SerializeField] private TrailRenderer trailRenderer;
 
@@ -16,7 +17,7 @@ namespace WeaponSystem.Projectile
         public float StopDelay { get; private set; }
         #endregion
 
-        public event Action OnDeath;
+        public event Action<ProjectileMB> OnObjectDisabled;
 
         private bool _isActive;
         private Coroutine _stoppingAfterDelay;
@@ -64,6 +65,11 @@ namespace WeaponSystem.Projectile
             }
         }
 
+        private void OnDisable()
+        {
+            OnObjectDisabled?.Invoke(this);
+        }
+
         public void Configure(ProjectileConfiguration configuration)
         {
             Speed = configuration.speed;
@@ -96,15 +102,14 @@ namespace WeaponSystem.Projectile
         public void Stop()
         {
             StopCoroutine(_stoppingAfterDelay);
-            StartCoroutine(DyingAfterDelay());
+            StartCoroutine(DisablingAfterDelay());
         }
 
-        private IEnumerator DyingAfterDelay()
+        private IEnumerator DisablingAfterDelay()
         {
             _isActive = false;
             yield return new WaitForSeconds(DeathDelay);
             gameObject.SetActive(false);
-            OnDeath?.Invoke();
         }
 
         private IEnumerator StoppingAfterDelay()

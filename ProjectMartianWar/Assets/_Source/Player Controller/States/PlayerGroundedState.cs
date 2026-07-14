@@ -1,14 +1,16 @@
+using DirectionProviderSystem;
 using HierarchicalStateMachine;
 using PlayerController;
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 
 public class PlayerGroundedState : APlayerState
 {
     private readonly StateMachine _stateMachine;
 
-    public PlayerGroundedState(PlayerController_MB context,
-                               PlayerFreeMovementState freeMovementState,
-                               PlayerAimState aimState) : base(context)
+    public PlayerGroundedState(HumanoidBodyControllerMB context,
+                               FreeMovementState freeMovementState,
+                               AimState aimState) : base(context)
     {
         _stateMachine = new();
         _stateMachine.AddAnyTransition(aimState, () => Context.IsAiming);
@@ -19,83 +21,105 @@ public class PlayerGroundedState : APlayerState
     private float _speed;
     private Vector2 _direction;
 
+    private float VerticalVelocity { get => Context.VerticalVelocity; set => Context.VerticalVelocity = value; }
+    private float GroundedVerticalVelocity => Context.GroundedVerticalVelocity;
+
+    private Animator Animator => Context.Animator;
+    private int AnimatorGroundedHash => Context.AnimatorGroundedHash;
+    private int AnimatorSpeedHash => Context.AnimatorSpeedHash;
+    private int AnimatorVelocityXHash => Context.AnimatorVelocityXHash;
+    private int AnimatorVelocityYHash => Context.AnimatorVelocityYHash;
+
+
+    private bool IsLeftHandGripping => Context.IsLeftHandGripping;
+    private Rig LeftHandGripRig => Context.LeftHandGripRig;
+    private float LeftGripTransitionSpeed => Context.LeftHandGripRigTransitionSpeed;
+
+    private float WalkingSpeed => Context.WalkingSpeed;
+    private float SpeedChangeRate => Context.SpeedChangeRate;
+
+    private Rig AimRig => Context.AimRig;
+    private float AimTransitionSpeed => Context.AimTransitionSpeed;
+    private float AimRigTargetWeight => Context.AimRigTargetWeight;
+
+    private Vector2 MovementRelativeDirection => Context.MovementRelativeDirection;
+    private IDirectionProvider LookDirectionProvider => Context.LookDirectionProvider;
+    private float TargetAngleY { get => Context.TargetRotation; set => Context.TargetRotation = value; }
+
     public override void Enter()
     {
         //Debug.Log("Grounded");
-
-        Context.VerticalVelocity = Context.GroundedVerticalVelocity;
-
-        Context.Animator.SetBool(Context.AnimatorGroundedHash, true);
+        VerticalVelocity = GroundedVerticalVelocity;
+        Animator.SetBool(AnimatorGroundedHash, true);
     }
 
     public override void Update()
     {
-        CalculateTargetRotation();
+        CalculateAndSetTargetAngleY();
         _stateMachine.Tick();
         HandleMovement();
         HandleAnimation();
-        HandleAimRig();
+        HandleAimRigging();
         HandleLeftHandGripRigging();
+
+        #region Local Functions
+        void CalculateAndSetTargetAngleY()
+        {
+            if (MovementRelativeDirection == Vector2.zero)
+            { return; }
+
+            float relativeAngleY = Mathf.Atan2(MovementRelativeDirection.x, MovementRelativeDirection.y) * Mathf.Rad2Deg;
+            Vector3 lookDirection = LookDirectionProvider.GetDirection();
+            Quaternion lookRotation = Quaternion.LookRotation(lookDirection);
+            TargetAngleY = relativeAngleY + lookRotation.eulerAngles.y;
+        }
+
+        void HandleMovement()
+        {
+            float currentSpeed = new Vector3(Context.CharacterControllerVelocity.x, 0.0f, Context.CharacterControllerVelocity.z).magnitude;
+            _speed = Mathf.Lerp(currentSpeed, Context.TargetSpeed, Time.deltaTime * Context.SpeedChangeRate);
+            //if (_speed <= 0.01f)
+            //{
+            //    _speed = 0.0f;
+            //}
+
+            Vector3 targetDirection = Quaternion.Euler(0.0f, TargetAngleY, 0.0f) * Vector3.forward;
+            Context.HorizontalVelocity = targetDirection.normalized * _speed;
+        }
+
+        void HandleAnimation()
+        {
+            if (MovementRelativeDirection != Vector2.zero)
+            {
+                _direction = Vector2.Lerp(_direction, MovementRelativeDirection, SpeedChangeRate * Time.deltaTime);
+            }
+
+            Animator.SetFloat(AnimatorSpeedHash, _speed);
+            Animator.SetFloat(AnimatorVelocityXHash, _direction.x * _speed / WalkingSpeed);
+            Animator.SetFloat(AnimatorVelocityYHash, _direction.y * _speed / WalkingSpeed);
+        }
+
+        void HandleAimRigging()
+        {
+            AimRig.weight = Mathf.Lerp(AimRig.weight, AimRigTargetWeight, AimTransitionSpeed * Time.deltaTime);
+        }
+
+        void HandleLeftHandGripRigging()
+        {
+            if (IsLeftHandGripping)
+            {
+                LeftHandGripRig.weight = Mathf.Lerp(LeftHandGripRig.weight, 1.0f, LeftGripTransitionSpeed * Time.deltaTime);
+                return;
+            }
+
+            LeftHandGripRig.weight = 0.0f;
+        }
+        #endregion
     }
 
     public override void Exit()
     {
-        Context.Animator.SetBool(Context.AnimatorGroundedHash, false);
-
+        Animator.SetBool(AnimatorGroundedHash, false);
         _stateMachine.SetState(EmptyState.Instance);
-    }
-
-    private void CalculateTargetRotation()
-    {
-        if (Context.MovementRelativeDirection != Vector2.zero)
-        {
-            // Calculate angle of movement direction relative to player's camera
-            Context.TargetRotation = Mathf.Atan2(Context.MovementRelativeDirection.x, Context.MovementRelativeDirection.y) * Mathf.Rad2Deg + Context.MainCamera.transform.eulerAngles.y;
-        }
-    }
-
-    private void HandleMovement()
-    {
-        // Change speed gradually to achieve target speed
-        float currentSpeed = new Vector3(Context.CharacterControllerVelocity.x, 0.0f, Context.CharacterControllerVelocity.z).magnitude;
-        _speed = Mathf.Lerp(currentSpeed, Context.TargetSpeed, Time.deltaTime * Context.SpeedChangeRate);
-        if (_speed <= 0.01f) _speed = 0.0f;
-
-        // Calculate and apply velocity to player character
-        Vector3 targetDirection = Quaternion.Euler(0.0f, Context.TargetRotation, 0.0f) * Vector3.forward;
-        Context.HorizontalVelocity = targetDirection.normalized * _speed;
-    }
-
-    private void HandleAnimation()
-    {
-        if (Context.MovementRelativeDirection != Vector2.zero)
-        {
-            _direction = Vector2.Lerp(_direction, Context.MovementRelativeDirection, Context.SpeedChangeRate * Time.deltaTime);
-        }
-
-        Context.Animator.SetFloat(Context.AnimatorSpeedHash, _speed);
-        Context.Animator.SetFloat(Context.AnimatorVelocityXHash, _direction.x * _speed / Context.WalkingSpeed);
-        Context.Animator.SetFloat(Context.AnimatorVelocityYHash, _direction.y * _speed / Context.WalkingSpeed);
-    }
-
-    private void HandleAimRig()
-    {
-        Context.AimRig.weight = Mathf.Lerp(Context.AimRig.weight, Context.AimRigTargetWeight, Context.AimTransitionSpeed * Time.deltaTime);
-        if (Context.AimRig.weight < 0.01f)
-            Context.AimRig.weight = 0.0f;
-    }
-
-    private void HandleLeftHandGripRigging()
-    {
-        if (Context.IsLeftHandGripping)
-        {
-            Context.LeftHandGripRig.weight = Mathf.Lerp(Context.LeftHandGripRig.weight, 1.0f, Context.LeftHandRigTransitionSpeed * Time.deltaTime);
-            if (Context.LeftHandGripRig.weight < 0.01f)
-                Context.LeftHandGripRig.weight = 0.0f;
-        }
-        else
-        {
-            Context.LeftHandGripRig.weight = 0.0f;
-        }
     }
 }

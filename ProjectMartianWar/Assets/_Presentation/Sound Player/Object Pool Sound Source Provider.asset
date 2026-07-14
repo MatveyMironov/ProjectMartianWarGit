@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cf11f707c455a64baf4511fc75ff827, type: 3}
+  m_Name: Object Pool Sound Source Provider
+  m_EditorClassIdentifier: 
+  soundSourcePrefab: {fileID: 8031491934601197682, guid: d29f7a1f25f1c3a40813dd42409be797, type: 3}
+  objectPoolInitialSize: 100
+  objectPoolExtensionSize: 50
+  objectPoolMaxSize: 500

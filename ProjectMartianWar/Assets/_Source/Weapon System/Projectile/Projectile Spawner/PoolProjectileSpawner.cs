@@ -11,9 +11,9 @@ namespace WeaponSystem
             _pool = pool ?? throw new System.ArgumentNullException(nameof(pool));
         }
 
-        public ProjectileMB SpawnProjectile()
+        public bool TrySpawnProjectile(out ProjectileMB projectile)
         {
-            return _pool.GetProjectile();
+            return _pool.TryGetObject(out projectile);
         }
     }
 }

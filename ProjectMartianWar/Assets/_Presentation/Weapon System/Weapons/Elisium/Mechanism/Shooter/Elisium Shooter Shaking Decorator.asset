@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: Elisium Shooter Shaking Decorator
   m_EditorClassIdentifier: 
   shooterFactory: {fileID: 11400000, guid: 21cca9518d767df41b8332c366056bb3, type: 2}
-  shakeAmplitude: 2
+  shakeAmplitude: 0.2
   shakeFrequency: 10
   shakeFadingDelay: 0.5

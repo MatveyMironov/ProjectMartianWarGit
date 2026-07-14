@@ -1,3 +1,4 @@
+using CinemachineShakeSystem;
 using UnityEngine;
 
 namespace WeaponSystem.Shooter.Implementations.ShakingDecorator
@@ -15,7 +16,7 @@ namespace WeaponSystem.Shooter.Implementations.ShakingDecorator
         public override IShooter CreateShooter(Transform muzzle)
         {
             IShooter shooter = shooterFactory.CreateShooter(muzzle);
-            CameraShakerMB shaker = CameraShakerSingleton.Instance;
+            CinemachineCameraShakeMB shaker = CinemachineCameraShakeMB.Instance;
             return new ShooterShakingDecorator(shooter, shaker, shakeAmplitude, shakeFrequency, shakeFadingDelay);
         }
     }

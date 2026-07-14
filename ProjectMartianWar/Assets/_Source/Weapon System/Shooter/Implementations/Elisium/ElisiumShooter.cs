@@ -28,19 +28,19 @@ namespace WeaponSystem.Shooter.Implementations.Elisium
         {
             Vector3 shotPosition = _muzzle.position;
             Vector3 shotDirection = _muzzle.forward;
-            ProjectileMB projectile = _projectileLauncher.Launch(shotPosition, shotDirection);
+
+            if (!_projectileLauncher.TryLaunchProjectile(shotPosition, shotDirection, out ProjectileMB projectile)) { return; }
 
             LayerMask hitableLayers = projectile.HitableLayers;
             float projectileSpeed = projectile.Speed;
             float explosionDistanceFromTarget = _explosionDistanceFromTarget;
+
             if (TryGetExpectedHitPosition(shotPosition, shotDirection, out Vector3 expectedHitPosition, hitableLayers))
             {
-                float explosionDelay = CalculateExplosionDelay(
-                    shotPosition,
-                    expectedHitPosition,
-                    projectileSpeed,
-                    explosionDistanceFromTarget);
-
+                float explosionDelay = CalculateExplosionDelay(shotPosition,
+                                                               expectedHitPosition,
+                                                               projectileSpeed,
+                                                               explosionDistanceFromTarget);
                 CreateDelayedExplosion(projectile, explosionDelay, CoroutineManagerSingleton.Instance, _explosion);
             }
             
@@ -74,7 +74,7 @@ namespace WeaponSystem.Shooter.Implementations.Elisium
             {
                 Coroutine explodingAfterDelay = null;
                 explodingAfterDelay = coroutineManager.StartCoroutine(ExplodingAfterDelay());
-                projectile.OnDeath += AbortExplodingAfterDelay;
+                projectile.OnObjectDisabled += AbortExplodingAfterDelay;
 
                 IEnumerator ExplodingAfterDelay()
                 {
@@ -89,7 +89,7 @@ namespace WeaponSystem.Shooter.Implementations.Elisium
                     explosion.Shoot(explosionPosition, explosionDirection);
                 }
 
-                void AbortExplodingAfterDelay()
+                void AbortExplodingAfterDelay(ProjectileMB projectile)
                 {
                     UnsubscribeFromProjectileDeath();
 
@@ -99,7 +99,7 @@ namespace WeaponSystem.Shooter.Implementations.Elisium
 
                 void UnsubscribeFromProjectileDeath()
                 {
-                    projectile.OnDeath -= AbortExplodingAfterDelay;
+                    projectile.OnObjectDisabled -= AbortExplodingAfterDelay;
                 }
             }
         }

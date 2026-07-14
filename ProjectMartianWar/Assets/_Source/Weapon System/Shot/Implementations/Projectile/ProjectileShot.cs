@@ -15,7 +15,7 @@ namespace WeaponSystem.Shot.Implementations.Projectile
 
         public void Shoot(Vector3 shotPosition, Vector3 shotDirection)
         {
-            _projectileLauncher.Launch(shotPosition, shotDirection);
+            _projectileLauncher.TryLaunchProjectile(shotPosition, shotDirection, out _);
         }
     }
 }

@@ -4,6 +4,6 @@ namespace WeaponSystem
 {
     public interface IProjectileSpawner
     {
-        ProjectileMB SpawnProjectile();
+        bool TrySpawnProjectile(out ProjectileMB projectile);
     }
 }

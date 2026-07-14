@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Elisium Shooter
   m_EditorClassIdentifier: 
   projectileLauncher: {fileID: 11400000, guid: 1a5a29a86c1b37e4098569ff3db45f6b, type: 2}
-  explosion: {fileID: 11400000, guid: d08f1168073e1234da48532c79f89dff, type: 2}
+  explosion: {fileID: 11400000, guid: f56fa97a48fed5548a828fd97bef1f14, type: 2}
   explosionDistanceFromTarget: 3

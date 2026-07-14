@@ -1,11 +1,11 @@
-using PlayerCameraRotation;
+using CameraRotationSystem;
 using UnityEngine;
 
 namespace AimController
 {
     public class AimCameraSensitivityController_MB : AAimController_MB
     {
-        [SerializeField] private PlayerCameraRotationController_MB playerCameraRotationController;
+        [SerializeField] private CameraRotationControllerMB playerCameraRotationController;
         [SerializeField] private float defaultSensitivity;
         [SerializeField] private float aimingSensitivity;
 

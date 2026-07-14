@@ -4,20 +4,25 @@ namespace PlayerController
 {
     public class PlayerJumpState : APlayerState
     {
-        public PlayerJumpState(PlayerController_MB context) : base(context)
+        public PlayerJumpState(HumanoidBodyControllerMB context) : base(context)
         {
         }
+
+        private bool IsJumping { get => Context.IsJumping; set => Context.IsJumping = value; }
+        private float VerticalVelocity { get => Context.VerticalVelocity; set => Context.VerticalVelocity = value; }
+
+        private Animator Animator => Context.Animator;
+        private int AnimatorJumpHash => Context.AnimatorJumpHash;
+
+        private float JumpHeight => Context.JumpHeight;
+        private float FreeFallAcceleration => Context.FreeFallAcceleration;
 
         public override void Enter()
         {
             //Debug.Log("Jump");
-
-            Context.IsJumping = false;
-
-            // Sqrt(h * -2 * g) = velocity to reach desired height
-            Context.VerticalVelocity = Mathf.Sqrt(Context.JumpHeight * -2.0f * Context.FreeFallAcceleration);
-
-            Context.Animator.SetTrigger(Context.AnimatorJumpHash);
+            IsJumping = false;
+            VerticalVelocity = Mathf.Sqrt(JumpHeight * -2.0f * FreeFallAcceleration); // Sqrt(h * -2 * g) = velocity to reach desired height
+            Animator.SetTrigger(AnimatorJumpHash);
         }
 
         public override void Update()
