@@ -8,7 +8,7 @@ public class PlayerGroundedState : APlayerState
 {
     private readonly StateMachine _stateMachine;
 
-    public PlayerGroundedState(HumanoidBodyControllerMB context,
+    public PlayerGroundedState(PlayerBodyControllerMB context,
                                FreeMovementState freeMovementState,
                                AimState aimState) : base(context)
     {

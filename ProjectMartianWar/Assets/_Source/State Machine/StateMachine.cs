@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 namespace HierarchicalStateMachine
 {
@@ -15,20 +16,18 @@ namespace HierarchicalStateMachine
 
         public void Tick()
         {
-            var transition = GetTransition();
-            if (transition != null)
+            if (TryGetTransition(out Transition transition))
+            {
                 SetState(transition.To);
+            }
 
             _currentState?.Update();
         }
 
         public void SetState(IState state)
         {
-            if (state == null)
-                return;
-
-            if (state == _currentState)
-                return;
+            if (state == null) { return; }
+            if (state == _currentState) { return; }
 
             _currentState?.Exit();
             _currentState = state;
@@ -67,25 +66,32 @@ namespace HierarchicalStateMachine
             }
         }
 
-        private Transition GetTransition()
+        private bool TryGetTransition(out Transition transition)
         {
-            foreach (var transition in _anyTransitions)
+            foreach (var anyTransition in _anyTransitions)
             {
-                if (transition.Condition() && transition.To != _currentState)
+                if (anyTransition.To == _currentState) { continue; }
+
+                if (anyTransition.Condition())
                 {
-                    return transition;
+                    transition = anyTransition;
+                    return true;
                 }
             }
 
-            foreach (var transition in _currentTransitions)
+            foreach (var currentTransition in _currentTransitions)
             {
-                if (transition.Condition() && transition.To != _currentState)
+                if (currentTransition.To == _currentState) { continue; }
+
+                if (currentTransition.Condition())
                 {
-                    return transition;
+                    transition = currentTransition;
+                    return true;
                 }
             }
 
-            return null;
+            transition = null;
+            return false;
         }
     }
 }

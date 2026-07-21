@@ -10,7 +10,7 @@ namespace PlayerController
         private readonly StateMachine _movementStateMachine;
         private readonly StateMachine _weaponStateMachine;
 
-        public AimState(HumanoidBodyControllerMB context,
+        public AimState(PlayerBodyControllerMB context,
                               IdleState idleState,
                               WalkingState walkState,
                               PlayerReloadingState reloadingState,

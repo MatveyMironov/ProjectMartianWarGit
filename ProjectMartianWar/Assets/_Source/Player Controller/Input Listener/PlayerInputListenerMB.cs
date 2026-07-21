@@ -6,7 +6,7 @@ namespace InputListener
 {
     public class PlayerInputListenerMB : MonoBehaviour
     {
-        [SerializeField] private HumanoidBodyControllerMB playerController;
+        [SerializeField] private PlayerBodyControllerMB playerController;
 
         public void OnMove(InputValue value)
         {

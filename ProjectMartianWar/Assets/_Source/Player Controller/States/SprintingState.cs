@@ -2,7 +2,7 @@
 {
     public class SprintingState : APlayerState
     {
-        public SprintingState(HumanoidBodyControllerMB context) : base(context)
+        public SprintingState(PlayerBodyControllerMB context) : base(context)
         {
         }
 

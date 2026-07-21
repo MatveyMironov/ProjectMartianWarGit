@@ -9,7 +9,7 @@ namespace PlayerController
 
         private readonly StateMachine _stateMachine;
 
-        public FreeMovementState(HumanoidBodyControllerMB context,
+        public FreeMovementState(PlayerBodyControllerMB context,
                                        IdleState idleState,
                                        WalkingState walkState,
                                        SprintingState sprintState,

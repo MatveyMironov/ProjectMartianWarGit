@@ -2,7 +2,7 @@ namespace PlayerController
 {
     public class WalkingState : APlayerState
     {
-        public WalkingState(HumanoidBodyControllerMB context) : base(context)
+        public WalkingState(PlayerBodyControllerMB context) : base(context)
         {
         }
 

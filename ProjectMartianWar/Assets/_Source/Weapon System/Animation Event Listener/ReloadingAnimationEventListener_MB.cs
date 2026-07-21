@@ -7,7 +7,7 @@ namespace ReloadingAnimation
     public class ReloadingAnimationEventListener_MB : MonoBehaviour
     {
         [SerializeField] private WeaponController_MB weaponController;
-        [SerializeField] private HumanoidBodyControllerMB humanoidBodyController;
+        [SerializeField] private PlayerBodyControllerMB humanoidBodyController;
 
         public void OnStartReload(AnimationEvent animationEvent)
         {

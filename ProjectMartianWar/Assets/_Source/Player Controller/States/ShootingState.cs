@@ -4,7 +4,7 @@ namespace PlayerController
 {
     public class ShootingState : APlayerState
     {
-        public ShootingState(HumanoidBodyControllerMB context) : base(context)
+        public ShootingState(PlayerBodyControllerMB context) : base(context)
         {
         }
 

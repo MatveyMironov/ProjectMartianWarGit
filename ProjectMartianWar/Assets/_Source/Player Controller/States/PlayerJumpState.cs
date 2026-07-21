@@ -4,7 +4,7 @@ namespace PlayerController
 {
     public class PlayerJumpState : APlayerState
     {
-        public PlayerJumpState(HumanoidBodyControllerMB context) : base(context)
+        public PlayerJumpState(PlayerBodyControllerMB context) : base(context)
         {
         }
 

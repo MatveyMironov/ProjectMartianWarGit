@@ -2,7 +2,7 @@ namespace PlayerController
 {
     public class IdleState : APlayerState
     {
-        public IdleState(HumanoidBodyControllerMB context) : base(context)
+        public IdleState(PlayerBodyControllerMB context) : base(context)
         {
         }
 

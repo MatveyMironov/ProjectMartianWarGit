@@ -5,7 +5,7 @@ namespace PlayerController
 {
     public class PlayerReloadingState : APlayerState
     {
-        public PlayerReloadingState(HumanoidBodyControllerMB context) : base(context)
+        public PlayerReloadingState(PlayerBodyControllerMB context) : base(context)
         {
         }
 
