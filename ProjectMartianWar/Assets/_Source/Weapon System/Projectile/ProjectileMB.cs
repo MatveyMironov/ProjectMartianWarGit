@@ -1,3 +1,4 @@
+using NPCSystem;
 using ObjectPoolSystem;
 using System;
 using System.Collections;
@@ -8,6 +9,7 @@ namespace WeaponSystem.Projectile
     public class ProjectileMB : MonoBehaviour, IPoolable<ProjectileMB>
     {
         [SerializeField] private TrailRenderer trailRenderer;
+        [SerializeField] private ShotAlertZoneRaycasterSO shotAlertZoneRaycaster;
 
         #region Configuration
         public float Speed { get; private set; }
@@ -31,38 +33,49 @@ namespace WeaponSystem.Projectile
         {
             if (!_isActive) { return; }
 
-            float distance = Speed * Time.deltaTime;
+            MoveProjectile();
 
-            if (TryHit(transform.position,
-                       transform.forward,
-                       distance,
-                       HitableLayers,
-                       HitData,
-                       out Vector3 hitPosition,
-                       out Vector3 hitNormal))
+            #region Local Functions
+            void MoveProjectile()
             {
-                transform.position = hitPosition;
-                Stop();
+                Vector3 startPosition = transform.position;
+                Vector3 direction = transform.forward;
+                float distance = Speed * Time.deltaTime;
+
+                AlertOfProjectile(startPosition, direction, distance);
+
+                if (TryHit(startPosition,
+                       direction,
+                       distance,
+                       out Vector3 endPosition,
+                       out _))
+                {
+                    Stop();
+                }
+
+                transform.position = endPosition;
             }
 
-            transform.position = hitPosition;
+            void AlertOfProjectile(Vector3 startPosition, Vector3 direction, float distance)
+            {
+                shotAlertZoneRaycaster.RaycastShotAlertZones(startPosition, direction, distance);
+            }
 
-            static bool TryHit(Vector3 shotPosition,
-                               Vector3 shotDirection,
-                               float shotDistance,
-                               int hitableLayers,
-                               HitData hitData,
-                               out Vector3 hitPosition,
-                               out Vector3 hitNormal)
+            bool TryHit(Vector3 shotPosition,
+                        Vector3 shotDirection,
+                        float shotDistance,
+                        out Vector3 hitPosition,
+                        out Vector3 hitNormal)
             {
                 return RaycastHitter.TryHit(shotPosition,
                                             shotDirection,
                                             shotDistance,
-                                            hitableLayers,
-                                            hitData,
+                                            HitableLayers,
+                                            HitData,
                                             out hitPosition,
                                             out hitNormal);
             }
+            #endregion
         }
 
         private void OnDisable()

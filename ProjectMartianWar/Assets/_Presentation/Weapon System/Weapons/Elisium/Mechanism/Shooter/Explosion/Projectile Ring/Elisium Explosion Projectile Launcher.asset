@@ -16,7 +16,7 @@ MonoBehaviour:
   projectileSpeed: 20
   projectileHitableLayers:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 65537
   projectileDeathDelay: 1
   trailRendererConfiguration:
     IsTrailRendererEnabled: 1

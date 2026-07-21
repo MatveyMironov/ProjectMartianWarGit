@@ -453,7 +453,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 1321744026059065464}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ee89f489a9501f45a5efdee220273fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 8de564fd9ff711848b997649bc1e2050, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 5452472878946824489}
@@ -1328,7 +1328,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 2989798561676454187}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8ee89f489a9501f45a5efdee220273fe, type: 3}
+  m_Script: {fileID: 11500000, guid: 8de564fd9ff711848b997649bc1e2050, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   player: {fileID: 5452472878946824489}
